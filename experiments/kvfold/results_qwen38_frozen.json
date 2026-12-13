@@ -1,0 +1,83 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-05T18:21:12Z",
+    "binary_path": "/home/james/stochastic/build-ropedemod/bin/llama-perplexity",
+    "binary_sha256": "5270fbf9080a1777bba589414e04989fcc8a942d7b3a4c3f0a9fdda40bbcd120",
+    "binary_mtime": 1796474746.775818,
+    "shared_libs_sha256": {
+      "libllama.so": "ce8ba1c4b4909217b6b3985da49036457db9b2ef030776b814760d5d5f6a0c8d",
+      "libggml-hip.so": "cc0d1e7dcfc81e6f4691fd3a63f5ff03b19decdbc7c582cf33d1756048335c04",
+      "libggml-cpu.so": "d85967e6d8bbf58131c2fcf498f4332f1a98f9ae3c77580ed87da4ef79e09037",
+      "libggml-base.so": "cbf6824672e05ef255f3f3a154d183bcc65a7228da0697d11a0d9af8936c9424",
+      "libggml.so": "6943372e759c7a82b2e22874b5d18ba96ae90160e6d68c5dc01e38523ef0687c"
+    },
+    "git_head": "a07831a0081f00077b3cf676514c45e34167126c",
+    "git_diff_sha256": "19b46ff85dbdf48f07ca2547dc7acf9b37efb67d6cd1b1b13fb7ccb18745846d",
+    "git_diff_shortstat": "26 files changed, 1321 insertions(+), 37 deletions(-)",
+    "untracked_files_sha256": {
+      "ggml/src/ggml-cuda/rope-demod.cu": "258ee31255d7f6d6803d11cc107e48e1f240d89c6c8e93197d1a5b80bb14129d",
+      "ggml/src/ggml-cuda/rope-demod.cuh": "4e6aff910412e39ee69a6e952ca24590a10364ab6b3e3dede5929183ae024125",
+      "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-kv2_0-kv2_0.cu": "856094c18471d950b3007e887b9fa8bfd424a240c2b722319bcd86320695223b",
+      "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-kv3_0-kv3_0.cu": "0ec8d1bdc38019157a4a30519a0a79e648283c2a361741d8eb86e0e808c8eef5"
+    }
+  },
+  "model": "Qwen3.8-27B-Q3_K_M",
+  "runs": {
+    "f16_rd0": {
+      "ppl": 6.4671,
+      "se": 0.24479,
+      "rd_active": false,
+      "wall_s": 50.5,
+      "delta_pct": 0.0
+    },
+    "f16_rd1": {
+      "ppl": 6.4638,
+      "se": 0.24455,
+      "rd_active": false,
+      "wall_s": 47.8,
+      "delta_pct": -0.051
+    },
+    "q4_0_rd0": {
+      "ppl": 6.4776,
+      "se": 0.24525,
+      "rd_active": false,
+      "wall_s": 46.59,
+      "delta_pct": 0.162
+    },
+    "q4_0_rd1": {
+      "ppl": 6.4768,
+      "se": 0.24544,
+      "rd_active": false,
+      "wall_s": 46.93,
+      "delta_pct": 0.15
+    },
+    "kv3_0_rd0": {
+      "ppl": 6.532,
+      "se": 0.24753,
+      "rd_active": false,
+      "wall_s": 47.24,
+      "delta_pct": 1.004
+    },
+    "kv3_0_rd1": {
+      "ppl": 6.5477,
+      "se": 0.24817,
+      "rd_active": false,
+      "wall_s": 46.9,
+      "delta_pct": 1.246
+    },
+    "kv2_0_rd0": {
+      "ppl": 6.8302,
+      "se": 0.26136,
+      "rd_active": false,
+      "wall_s": 46.7,
+      "delta_pct": 5.615
+    },
+    "kv2_0_rd1": {
+      "ppl": 6.757,
+      "se": 0.25743,
+      "rd_active": false,
+      "wall_s": 46.9,
+      "delta_pct": 4.483
+    }
+  }
+}

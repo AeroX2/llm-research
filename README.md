@@ -1,10 +1,38 @@
-# BitSpike-KV: Uncertainty-Aware Progressive Bit-Plane KV-Cache Quantization & Earlier GPU/FPGA LLM Inference Studies
+# RoPE-Demod + Native `KV3_0` / `KV2_0`: Online Helical Carrier-Demodulated Post-RoPE KV-Cache Quantization & Earlier LLM Inference Studies
 
-> **Featured Novel Research Paper:** [**`PAPER_BITSPIKE_KV.md`**](PAPER_BITSPIKE_KV.md) — *BitSpike-KV: Uncertainty-Aware Progressive Bit-Plane KV-Cache Quantization with Selective Key Refinement and Sparse Value Fetching* (9 models / 5 families from `1.5B` to `72B-AWQ` + hybrid `D=256` `Qwen3.5-4B` + cold-L2 0-spill hostile audit + live `llama.cpp` HIP backend on AMD Radeon VII `gfx906`).
+> **Featured Latest Paper (Intuition-First Guide):** [**`PAPER_ROPEDEMOD.md`**](PAPER_ROPEDEMOD.md) — *RoPE-Demod + Native `KV3_0` / `KV2_0`: Cracking Post-RoPE KV-Cache Quantization with Online Helical Carrier Demodulation* (`14` native `llama.cpp` models `1B → 35B` incl. **`Qwen3-Coder-30B-A3B`**, **`Qwen2.5-Coder-14B`**, **`Qwen3.8-27B`**, **`Qwen-AgentWorld-35B-A3B`**, and **`Qwen4-35B-A3B`**; direct `q4_0` vs `kv3_0` vs `kv2_0` head-to-head on HumanEval, GSM8K, MMLU-Pro, and 8K/16K RULER; `24/24` wins on Code & Math PPL; `95/95` C++/HIP unit tests).
+> **Full Provenance & Audited Technical Report:** [**`ROPEDEMOD_RESULTS.md`**](ROPEDEMOD_RESULTS.md)
+
+![RoPE-Demod Large-Model Hard Tasks (8B to 35B)](figures/fig_rd4_hard_tasks.png)
+
+### RoPE-Demod Headline Large-Model Highlights (`Qwen3-Coder-30B-A3B`, `14B`, `35B-A3B`, `Qwen4-35B-A3B`)
+
+| Model | Config | `bpw` | KV VRAM | HumanEval (`164`) | GSM8K-rand (`150`) | MK-6 `8K / 16K` | VT-5hop `8K` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **`Qwen3-Coder-30B-A3B`** | `f16` baseline | `16.00` | `1.00×` | `86.6%` (`142/164`) | `86.7%` (`130/150`) | `100%` / *(OOM)* | `100%` (`15/15`) |
+| *(30B MoE, QK-norm, no bias)* | Stock `q4_0` (`RD=0`) | `4.50` | `3.56×` | `84.8%` (`139/164`) | `81.3%` (`122/150`) | `100% / 100%` | `100%` (`15/15`) |
+| | **`q4_0 + RoPE-Demod`** | `4.50` | `3.56×` | **`86.6%` (`142/164`)** | **`85.3%` (`128/150`)** | **`100% / 100%`** | **`100%` (`15/15`)** |
+| | `kv3_0` (`RD=0`) → **`kv3_0 + RD`** | **`3.25`** | **`4.92×`** | `66.5%` → **`86.0%`** (**+19.5 pts**) | `70.7%` → **`84.0%`** (**+13.3 pts**) | `97/93%` → **`100/100%`** | `73%` → **`100%`** |
+| | `kv2_0` (`RD=0`) → **`kv2_0 + RD`** | **`2.25`** | **`7.11×`** | `14.0%` → **`80.5%`** (**+66.5 pts**) | `5.3%` → **`64.0%`** (**+58.7 pts**) | `0/0%` → **`100/90%`** | `0%` → **`40%`** |
+| **`Qwen2.5-Coder-14B`** | `kv2_0` (`RD=0`) → **`kv2_0 + RD`** | `2.25` | `7.11×` | `75.6%` → **`84.8%`** (**+9.2 pts**) | `72.0%` → **`76.0%`** (`=F16`) | `95/97%` → **`100/100%`** | `86.7%` |
+| **`Qwen-AgentWorld-35B-A3B`** | `kv2_0` (`RD=0`) → **`kv2_0 + RD`** | `2.25` | `7.11×` | — | `62.0%` → **`72.7%`** (**+10.7 pts**) | `100% / 100%` | `80%` → **`86.7%`** |
+| **`Qwen4-35B-A3B`** | `kv3_0` (`RD=0`) → **`kv3_0 + RD`** | `3.25` | `4.92×` | `76.8%` → **`79.3%`** (`>q4_0`) | `77.3%` → **`82.7%`** (`>q4_0`) | `100% / 100%` | `60%` → **`73.3%`** |
+| **`Qwen3.8-27B`** *(boundary)* | `kv3_0` (`RD=0` / `RD=1`) | `3.25` | `4.92×` | `74.4%` / `73.8%` | `48.7%` / `48.0%` | `100% / 100%` | `93.3%` / `60.0%` |
+
+---
+
+## Previous Study: BitSpike-KV: Uncertainty-Aware Progressive Bit-Plane KV-Cache Quantization
+
+> **Paper:** [**`PAPER_BITSPIKE_KV.md`**](PAPER_BITSPIKE_KV.md) — *BitSpike-KV: Uncertainty-Aware Progressive Bit-Plane KV-Cache Quantization with Selective Key Refinement and Sparse Value Fetching* (9 models / 5 families from `1.5B` to `72B-AWQ` + hybrid `D=256` `Qwen3.5-4B` + cold-L2 0-spill hostile audit + live `llama.cpp` HIP backend on AMD Radeon VII `gfx906`).
 
 ![BitSpike-KV Scaling, Hostile Zero-Spill Audit, and Real llama.cpp Integration](figures/fig18_bitspike_scaling_and_audit.png)
 
-## BitSpike-KV Headline Verified Results (9 Models / 5 Families + Cold-L2 Audit + Live `llama.cpp`)
+> **Evaluation status (2026-11-30):** The historical 80/80 passkey score is teacher-forced token matching, not free-running generation. Broader task evaluation is in progress. The existing speed and accuracy tables do not establish general long-context robustness.
+
+Continuation evidence: [broader BitSpike-KV validation](BITSPIKE_VALIDATION.md) and [ODSA-4D review and export corrections](codex-odsa4d-review.md). The reports distinguish completed checks, running experiments, and publication blockers.
+
+
+## BitSpike-KV Historical Results (9 Models / 5 Families + Cold-L2 Audit + Live `llama.cpp`)
 
 | Benchmark (`1.5B → 72B-AWQ` & Hybrid `D=256`) | FP16 Dense | Hadamard-4b | TurboQuant-3b | KIVI-2b | No $+2\text{b}$ K-Ref | **BitSpike-Fast** | **BitSpike-Bal / Acc** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -16,7 +44,7 @@
 | **`Qwen2.5-32B-AWQ` 10×4k PPL** (`64L, W4`) | `7.2720` | `7.3081` (`+0.50%`) | `7.5795` (`+4.23%`) | `7.4237` (`+2.09%`) | `7.9133` (`+8.82%`) | **`7.2805`** (`+0.12%`) | **`7.2492` (`-0.31%`) / `7.2755`** |
 | **`Qwen2.5-72B-AWQ` 5×4k PPL** (`80L, W4`) | `7.6399` | `7.6443` (`+0.06%`) | `7.8390` (`+2.61%`) | `7.7282` (`+1.16%`) | `8.4943` (`+11.2%`) | `7.9280` (`+3.77%`*) | `7.8660` / **`7.7844` (`+1.89%`)** |
 | **`Qwen3.5-4B` Hybrid 10×4k PPL** (`24Δ+8F, d=256`) | `7.5564` | `7.5756` (`+0.25%`) | `7.6559` (`+1.32%`) | `8.1709` (`+8.13%`) | `7.7300` (`+2.30%`) | **`7.5816`** (`+0.33%`) | **`7.5833` / `7.5777`** |
-| **Pooled 8-Model 5-Vault 8k NIAH (`80` trials)** | `80/80` | `80/80` | `77/80` | `66/80` | `62/80` | **`78/80`** | **`79/80` / `80/80` (`100%`)** |
+| **Teacher-forced 8-model 5-vault 8k passkey matching (`80` trials)** | `80/80` | `80/80` | `77/80` | `66/80` | `62/80` | **`78/80`** | **`79/80` / `80/80` (`100%`)** |
 | **Real 32L `Llama-3.1-8B` (`B=8, 16k`)** | `27.549 ms` (`16.8 GB`) | `30.221 ms` | `40.770 ms` | — | — | **`11.170 ms` (`2.47×`, `4.39 GB`)** | **`11.436 ms` (`2.41×`)** |
 | **Real 80L `Qwen2.5-72B-AWQ` (`B=8, 16k`, 0-spill, cold-L2)** | `114.038 ms` (`41.9 GB`) | `142.724 ms` | — | — | — | **`52.479 ms` (`2.17×`, `10.98 GB`)** | **`54.518 ms` / `59.971 ms`** |
 | **Cold-L2 0-Spill Audit (`Llama3-8B B=8, 16k`)** | `885.4 µs` | `INT4_Reg: 895.2` / `SkipV: 619.4` | `TQ3_0Spl: 1187.4 µs` | — | — | **`BS+FWHT: 399.0 µs`** | **`2.22× FP16 / 1.55× SkipV / 2.98× TQ3`** |

@@ -1,0 +1,435 @@
+{
+  "hardware": "AMD Radeon VII (gfx906, 16 GiB HBM2)",
+  "binary": "/home/james/stochastic/build-ropedemod/bin/llama-perplexity",
+  "binary_mtime": 1796452354.766181,
+  "models": {
+    "Llama-3.2-1B-BF16": {
+      "chunks": 8,
+      "results": {
+        "f16_rd0": {
+          "ok": true,
+          "ppl": 11.1821,
+          "se": 0.33843,
+          "wall_s": 11.7,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ok": true,
+          "ppl": 11.1821,
+          "se": 0.33853,
+          "wall_s": 11.1,
+          "delta_pct": 0.0
+        },
+        "q4_0_rd0": {
+          "ok": true,
+          "ppl": 11.7201,
+          "se": 0.35647,
+          "wall_s": 11.0,
+          "delta_pct": 4.811
+        },
+        "q4_0_rd1": {
+          "ok": true,
+          "ppl": 11.2807,
+          "se": 0.34174,
+          "wall_s": 11.1,
+          "delta_pct": 0.882
+        },
+        "kv3_0_rd0": {
+          "ok": true,
+          "ppl": 15.3645,
+          "se": 0.4627,
+          "wall_s": 11.0,
+          "delta_pct": 37.403
+        },
+        "kv3_0_rd1": {
+          "ok": true,
+          "ppl": 12.2748,
+          "se": 0.37169,
+          "wall_s": 11.1,
+          "delta_pct": 9.772
+        },
+        "kv2_0_rd0": {
+          "ok": true,
+          "ppl": 112.0846,
+          "se": 3.66114,
+          "wall_s": 10.9,
+          "delta_pct": 902.357
+        },
+        "kv2_0_rd1": {
+          "ok": true,
+          "ppl": 16.383,
+          "se": 0.49087,
+          "wall_s": 11.0,
+          "delta_pct": 46.511
+        }
+      }
+    },
+    "Ministral-3-8B-Q8_0": {
+      "chunks": 4,
+      "results": {
+        "f16_rd0": {
+          "ok": true,
+          "ppl": 6.5499,
+          "se": 0.23564,
+          "wall_s": 18.6,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ok": true,
+          "ppl": 6.5445,
+          "se": 0.23548,
+          "wall_s": 15.2,
+          "delta_pct": -0.082
+        },
+        "q4_0_rd0": {
+          "ok": true,
+          "ppl": 6.5696,
+          "se": 0.23642,
+          "wall_s": 15.2,
+          "delta_pct": 0.301
+        },
+        "q4_0_rd1": {
+          "ok": true,
+          "ppl": 6.5758,
+          "se": 0.2368,
+          "wall_s": 15.3,
+          "delta_pct": 0.395
+        },
+        "kv3_0_rd0": {
+          "ok": true,
+          "ppl": 6.6741,
+          "se": 0.23953,
+          "wall_s": 15.3,
+          "delta_pct": 1.896
+        },
+        "kv3_0_rd1": {
+          "ok": true,
+          "ppl": 6.6479,
+          "se": 0.23885,
+          "wall_s": 15.2,
+          "delta_pct": 1.496
+        },
+        "kv2_0_rd0": {
+          "ok": true,
+          "ppl": 7.4177,
+          "se": 0.2642,
+          "wall_s": 15.2,
+          "delta_pct": 13.249
+        },
+        "kv2_0_rd1": {
+          "ok": true,
+          "ppl": 7.0636,
+          "se": 0.25439,
+          "wall_s": 15.5,
+          "delta_pct": 7.843
+        }
+      }
+    },
+    "Qwen2.5-Coder-14B-Q5_K_M": {
+      "chunks": 4,
+      "results": {
+        "f16_rd0": {
+          "ok": true,
+          "ppl": 7.4111,
+          "se": 0.29745,
+          "wall_s": 29.6,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ok": true,
+          "ppl": 7.4186,
+          "se": 0.29802,
+          "wall_s": 25.8,
+          "delta_pct": 0.101
+        },
+        "q4_0_rd0": {
+          "ok": true,
+          "ppl": 7.4208,
+          "se": 0.29776,
+          "wall_s": 25.5,
+          "delta_pct": 0.131
+        },
+        "q4_0_rd1": {
+          "ok": true,
+          "ppl": 7.4594,
+          "se": 0.2998,
+          "wall_s": 25.8,
+          "delta_pct": 0.652
+        },
+        "kv3_0_rd0": {
+          "ok": true,
+          "ppl": 7.708,
+          "se": 0.31244,
+          "wall_s": 25.7,
+          "delta_pct": 4.006
+        },
+        "kv3_0_rd1": {
+          "ok": true,
+          "ppl": 7.5578,
+          "se": 0.30367,
+          "wall_s": 26.0,
+          "delta_pct": 1.979
+        },
+        "kv2_0_rd0": {
+          "ok": true,
+          "ppl": 8.8647,
+          "se": 0.36661,
+          "wall_s": 25.9,
+          "delta_pct": 19.614
+        },
+        "kv2_0_rd1": {
+          "ok": true,
+          "ppl": 8.0784,
+          "se": 0.33053,
+          "wall_s": 25.7,
+          "delta_pct": 9.004
+        }
+      }
+    },
+    "Qwen3-Coder-30B-A3B-Q2": {
+      "chunks": 4,
+      "results": {
+        "f16_rd0": {
+          "ok": true,
+          "ppl": 9.4832,
+          "se": 0.43538,
+          "wall_s": 20.7,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ok": true,
+          "ppl": 9.4889,
+          "se": 0.43622,
+          "wall_s": 16.4,
+          "delta_pct": 0.06
+        },
+        "q4_0_rd0": {
+          "ok": true,
+          "ppl": 9.6847,
+          "se": 0.44547,
+          "wall_s": 16.5,
+          "delta_pct": 2.125
+        },
+        "q4_0_rd1": {
+          "ok": true,
+          "ppl": 9.5969,
+          "se": 0.4416,
+          "wall_s": 16.6,
+          "delta_pct": 1.199
+        },
+        "kv3_0_rd0": {
+          "ok": true,
+          "ppl": 10.7132,
+          "se": 0.4874,
+          "wall_s": 16.4,
+          "delta_pct": 12.97
+        },
+        "kv3_0_rd1": {
+          "ok": true,
+          "ppl": 9.7766,
+          "se": 0.45066,
+          "wall_s": 16.5,
+          "delta_pct": 3.094
+        },
+        "kv2_0_rd0": {
+          "ok": true,
+          "ppl": 29.8321,
+          "se": 1.43425,
+          "wall_s": 16.4,
+          "delta_pct": 214.578
+        },
+        "kv2_0_rd1": {
+          "ok": true,
+          "ppl": 10.9568,
+          "se": 0.51445,
+          "wall_s": 17.0,
+          "delta_pct": 15.539
+        }
+      }
+    },
+    "Qwen3.8-27B-Q3_K_M": {
+      "chunks": 4,
+      "results": {
+        "f16_rd0": {
+          "ok": true,
+          "ppl": 6.4671,
+          "se": 0.24479,
+          "wall_s": 52.2,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ok": true,
+          "ppl": 6.467,
+          "se": 0.24469,
+          "wall_s": 46.9,
+          "delta_pct": -0.002
+        },
+        "q4_0_rd0": {
+          "ok": true,
+          "ppl": 6.4776,
+          "se": 0.24525,
+          "wall_s": 47.3,
+          "delta_pct": 0.162
+        },
+        "q4_0_rd1": {
+          "ok": true,
+          "ppl": 6.4714,
+          "se": 0.24499,
+          "wall_s": 46.6,
+          "delta_pct": 0.066
+        },
+        "kv3_0_rd0": {
+          "ok": true,
+          "ppl": 6.532,
+          "se": 0.24753,
+          "wall_s": 46.5,
+          "delta_pct": 1.004
+        },
+        "kv3_0_rd1": {
+          "ok": true,
+          "ppl": 6.5249,
+          "se": 0.24718,
+          "wall_s": 46.6,
+          "delta_pct": 0.894
+        },
+        "kv2_0_rd0": {
+          "ok": true,
+          "ppl": 6.8302,
+          "se": 0.26136,
+          "wall_s": 46.8,
+          "delta_pct": 5.615
+        },
+        "kv2_0_rd1": {
+          "ok": true,
+          "ppl": 6.8327,
+          "se": 0.26133,
+          "wall_s": 46.6,
+          "delta_pct": 5.653
+        }
+      }
+    },
+    "Qwen2.5-7B-Repro": {
+      "chunks": 4,
+      "results": {
+        "f16_rd0": {
+          "ok": true,
+          "ppl": 6.3592,
+          "se": 0.24141,
+          "wall_s": 14.4,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ok": true,
+          "ppl": 6.3628,
+          "se": 0.24164,
+          "wall_s": 13.1,
+          "delta_pct": 0.057
+        },
+        "q4_0_rd0": {
+          "ok": true,
+          "ppl": 2519.1496,
+          "se": 151.49359,
+          "wall_s": 13.1,
+          "delta_pct": 39514.253
+        },
+        "q4_0_rd1": {
+          "ok": true,
+          "ppl": 6.44,
+          "se": 0.24555,
+          "wall_s": 13.1,
+          "delta_pct": 1.271
+        },
+        "kv3_0_rd0": {
+          "ok": true,
+          "ppl": 10159.1545,
+          "se": 620.72363,
+          "wall_s": 13.0,
+          "delta_pct": 159655.229
+        },
+        "kv3_0_rd1": {
+          "ok": true,
+          "ppl": 6.6658,
+          "se": 0.2542,
+          "wall_s": 13.1,
+          "delta_pct": 4.821
+        },
+        "kv2_0_rd0": {
+          "ok": true,
+          "ppl": 27781.6636,
+          "se": 1654.59874,
+          "wall_s": 13.0,
+          "delta_pct": 436773.563
+        },
+        "kv2_0_rd1": {
+          "ok": true,
+          "ppl": 7.7129,
+          "se": 0.30034,
+          "wall_s": 13.1,
+          "delta_pct": 21.287
+        }
+      }
+    },
+    "Llama-3.1-8B-Repro": {
+      "chunks": 4,
+      "results": {
+        "f16_rd0": {
+          "ok": true,
+          "ppl": 7.6673,
+          "se": 0.29282,
+          "wall_s": 15.8,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ok": true,
+          "ppl": 7.6731,
+          "se": 0.29332,
+          "wall_s": 13.8,
+          "delta_pct": 0.076
+        },
+        "q4_0_rd0": {
+          "ok": true,
+          "ppl": 7.7594,
+          "se": 0.29709,
+          "wall_s": 13.9,
+          "delta_pct": 1.201
+        },
+        "q4_0_rd1": {
+          "ok": true,
+          "ppl": 7.7015,
+          "se": 0.29395,
+          "wall_s": 14.0,
+          "delta_pct": 0.446
+        },
+        "kv3_0_rd0": {
+          "ok": true,
+          "ppl": 8.17,
+          "se": 0.30712,
+          "wall_s": 13.9,
+          "delta_pct": 6.556
+        },
+        "kv3_0_rd1": {
+          "ok": true,
+          "ppl": 7.915,
+          "se": 0.30127,
+          "wall_s": 14.1,
+          "delta_pct": 3.231
+        },
+        "kv2_0_rd0": {
+          "ok": true,
+          "ppl": 12.0995,
+          "se": 0.45969,
+          "wall_s": 13.8,
+          "delta_pct": 57.807
+        },
+        "kv2_0_rd1": {
+          "ok": true,
+          "ppl": 8.9923,
+          "se": 0.33836,
+          "wall_s": 14.0,
+          "delta_pct": 17.281
+        }
+      }
+    }
+  },
+  "wall_s": 1159.3
+}

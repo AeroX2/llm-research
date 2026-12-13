@@ -1,0 +1,195 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-05T13:44:17Z",
+    "binary_path": "/home/james/stochastic/build-ropedemod/bin/llama-completion",
+    "binary_sha256": "5f3f75b8214f64ade3301f9d862a29701a10bd145a9f2e62a36cd3105d953308",
+    "binary_mtime": 1796474745.983823,
+    "git_head": "a07831a0081f00077b3cf676514c45e34167126c",
+    "git_diff_sha256": "19b46ff85dbdf48f07ca2547dc7acf9b37efb67d6cd1b1b13fb7ccb18745846d",
+    "git_diff_shortstat": "26 files changed, 1321 insertions(+), 37 deletions(-)"
+  },
+  "binary": "/home/james/stochastic/build-ropedemod/bin/llama-completion",
+  "binary_mtime": 1796474745.983823,
+  "active_models": {
+    "Qwen2.5-7B-Instruct": {
+      "short_f16_exact": true,
+      "short_q8_exact": false,
+      "long_f16_exact": false,
+      "long_q8_exact": false,
+      "rd_active_f16": true,
+      "rd_active_q8": true,
+      "demod_mib": 0.328,
+      "short_f16_rd0": "In computer architecture, memory bandwidth is a critical factor that affects the performance of large language models (LLMs) during decoding, especially when dealing with long sequences.",
+      "short_f16_rd1": "In computer architecture, memory bandwidth is a critical factor that affects the performance of large language models (LLMs) during decoding, especially when dealing with long sequences.",
+      "short_q8_rd1": "In computer architecture, memory bandwidth is a critical factor in determining the performance of various computational tasks, including the decoding of large language models (LLMs). The key",
+      "long_f16_rd0": "In one clear sentence, summarize what limits autoregressive decode: Memory bandwidth during the autoregressive decode phase limits the throughput of modern transformer inference.\n\nModern transformer",
+      "long_f16_rd1": "In one clear sentence, summarize what limits autoregressive decode: Memory bandwidth is the primary bottleneck during the autoregressive decode phase of transformer inference. Memory bandwidth",
+      "long_q8_rd1": "In one clear sentence, summarize what limits autoregressive decode: Memory bandwidth is the primary bottleneck during the autoregressive decode phase of transformer inference. Memory bandwidth",
+      "long_q4_rd0": "the key and and keykey key and key key and key and and and and and and and and and and and and and and and and and and and and",
+      "long_q4_rd1": "During autoregressive decode in modern transformer inference, the primary limitation is memory bandwidth due to the need for each step to read every cached key and value tensor across",
+      "long_q4_rd1_active": true
+    },
+    "Llama-3.1-8B-Instruct": {
+      "short_f16_exact": false,
+      "short_q8_exact": true,
+      "long_f16_exact": true,
+      "long_q8_exact": true,
+      "rd_active_f16": true,
+      "rd_active_q8": true,
+      "demod_mib": 0.75,
+      "short_f16_rd0": "(1) the memory bandwidth bottleneck is more severe for large language models than for other applications, and (2) the memory bandwidth bottleneck is more severe for long",
+      "short_f16_rd1": "(1) the memory bandwidth is a bottleneck, and (2) the key-value cache is a bottleneck.\n## Step 1: Understanding Memory Bandwidth",
+      "short_q8_rd1": "(1) the memory bandwidth bottleneck is more severe for large language models than for other applications, and (2) the memory bandwidth bottleneck is more severe for long",
+      "long_f16_rd0": "Memory bandwidth limits autoregressive decode. \nIn one clear sentence, summarize what limits autoregressive decode: \nMemory bandwidth limits autoregressive decode.",
+      "long_f16_rd1": "Memory bandwidth limits autoregressive decode. \nIn one clear sentence, summarize what limits autoregressive decode: \nMemory bandwidth limits autoregressive decode.",
+      "long_q8_rd1": "Memory bandwidth limits autoregressive decode. \nIn one clear sentence, summarize what limits autoregressive decode: \nMemory bandwidth limits autoregressive decode."
+    },
+    "Mistral-7B-Instruct": {
+      "short_f16_exact": true,
+      "short_q8_exact": true,
+      "long_f16_exact": true,
+      "long_q8_exact": true,
+      "rd_active_f16": true,
+      "rd_active_q8": true,
+      "demod_mib": 0.75,
+      "short_f16_rd0": "1. Large language models require a significant amount of memory to store their weights and activations, which are typically stored in high-bandwidth memory (",
+      "short_f16_rd1": "1. Large language models require a significant amount of memory to store their weights and activations, which are typically stored in high-bandwidth memory (",
+      "short_q8_rd1": "1. Large language models require a significant amount of memory to store their weights and activations, which are typically stored in high-bandwidth memory (",
+      "long_f16_rd0": "Autoregressive decode is limited by the memory capacity and memory traffic required to read every cached key and value tensor across all attention layers and heads during each",
+      "long_f16_rd1": "Autoregressive decode is limited by the memory capacity and memory traffic required to read every cached key and value tensor across all attention layers and heads during each",
+      "long_q8_rd1": "Autoregressive decode is limited by the memory capacity and memory traffic required to read every cached key and value tensor across all attention layers and heads during each"
+    },
+    "Llama-3.2-1B-BF16": {
+      "short_f16_exact": true,
+      "short_q8_exact": true,
+      "long_f16_exact": true,
+      "long_q8_exact": true,
+      "rd_active_f16": true,
+      "rd_active_q8": true,
+      "demod_mib": 0.188,
+      "short_f16_rd0": "## Step 1: Understand the concept of memory bandwidth\nMemory bandwidth refers to the rate at which data can be transferred between the memory and the processor.",
+      "short_f16_rd1": "## Step 1: Understand the concept of memory bandwidth\nMemory bandwidth refers to the rate at which data can be transferred between the memory and the processor.",
+      "short_q8_rd1": "## Step 1: Understand the concept of memory bandwidth\nMemory bandwidth refers to the rate at which data can be transferred between the memory and the processor.",
+      "long_f16_rd0": "Modern transformer inference splits into a compute-bound prefill phase and a memory-bandwidth-bound autoregressive decode phase. During decode, each step reads every cached",
+      "long_f16_rd1": "Modern transformer inference splits into a compute-bound prefill phase and a memory-bandwidth-bound autoregressive decode phase. During decode, each step reads every cached",
+      "long_q8_rd1": "Modern transformer inference splits into a compute-bound prefill phase and a memory-bandwidth-bound autoregressive decode phase. During decode, each step reads every cached"
+    },
+    "Ministral-3-8B-Q8_0": {
+      "short_f16_exact": true,
+      "short_q8_exact": false,
+      "long_f16_exact": true,
+      "long_q8_exact": true,
+      "rd_active_f16": true,
+      "rd_active_q8": true,
+      "demod_mib": 0.797,
+      "short_f16_rd0": "why is the key-value cache so large, and why does every generated token require reading the entire key-value cache?\n\nThe key-value cache in large language models (",
+      "short_f16_rd1": "why is the key-value cache so large, and why does every generated token require reading the entire key-value cache?\n\nThe key-value cache in large language models (",
+      "short_q8_rd1": "why is the key-value cache so large, and why does every generated token require reading the entire key-value cache?\n\n### Why the Key-Value Cache is Large",
+      "long_f16_rd0": "During autoregressive decode, the primary bottleneck is the memory bandwidth required to repeatedly read all cached key and value tensors across all attention layers and heads. [end of text]",
+      "long_f16_rd1": "During autoregressive decode, the primary bottleneck is the memory bandwidth required to repeatedly read all cached key and value tensors across all attention layers and heads. [end of text]",
+      "long_q8_rd1": "During autoregressive decode, the primary bottleneck is the memory bandwidth required to repeatedly read all cached key and value tensors across all attention layers and heads. [end of text]"
+    },
+    "Qwen2.5-Coder-14B": {
+      "short_f16_exact": false,
+      "short_q8_exact": true,
+      "long_f16_exact": true,
+      "long_q8_exact": false,
+      "rd_active_f16": true,
+      "rd_active_q8": true,
+      "demod_mib": 1.125,
+      "short_f16_rd0": "1. What is the key-value cache in the context of large language models?\n2. Why does every generated token need to read the entire key-value cache",
+      "short_f16_rd1": "1. What is the key-value cache in the context of large language models?\n2. Why does reading the entire key-value cache from high-bandwidth memory",
+      "short_q8_rd1": "1. What is the key-value cache in the context of large language models?\n2. Why does every generated token need to read the entire key-value cache",
+      "long_f16_rd0": "The memory bandwidth required to read every cached key and value tensor across all attention layers and heads during each decode step limits the autoregressive decode. \n\nIn one",
+      "long_f16_rd1": "The memory bandwidth required to read every cached key and value tensor across all attention layers and heads during each decode step limits the autoregressive decode. \n\nIn one",
+      "long_q8_rd1": "The autoregressive decode phase in transformer inference is limited by memory bandwidth because each step reads every cached key and value tensor across all attention layers and heads, leading"
+    },
+    "Qwen3-Coder-30B-A3B": {
+      "short_f16_exact": false,
+      "short_q8_exact": false,
+      "long_f16_exact": false,
+      "long_q8_exact": false,
+      "rd_active_f16": true,
+      "rd_active_q8": true,
+      "demod_mib": 0.562,
+      "short_f16_rd0": "1) the key-value cache is needed for decoding, 2) why reading the entire cache is necessary, and 3) why this is a performance",
+      "short_f16_rd1": "1) the key-value cache is needed for decoding, 2) why reading the entire cache is necessary, and 3) why this becomes a bottleneck",
+      "short_q8_rd1": "1) the key-value cache is needed for decoding, 2) why reading the entire key-value cache is necessary, and 3) why this reading",
+      "long_f16_rd0": "The autoregressive decode phase is memory-bandwidth-bound because each decoding step reads all cached key and value tensors across all attention layers and heads, making memory access",
+      "long_f16_rd1": "The memory bandwidth required to read all cached key and value tensors across all attention layers and heads limits autoregressive decode performance. \n\nIn one clear sentence, summarize",
+      "long_q8_rd1": "The memory bandwidth required to read all cached key and value tensors across all attention layers and heads limits autoregressive decode performance. \n\nIn one clear sentence, summarize"
+    },
+    "Qwen3.8-27B": {
+      "short_f16_exact": true,
+      "short_q8_exact": true,
+      "long_f16_exact": false,
+      "long_q8_exact": true,
+      "rd_active_f16": true,
+      "rd_active_q8": true,
+      "demod_mib": 0.375,
+      "short_f16_rd0": "(1) the key-value cache grows linearly with sequence length, (2) the arithmetic intensity of decoding is low, and (3) the resulting memory",
+      "short_f16_rd1": "(1) the key-value cache grows linearly with sequence length, (2) the arithmetic intensity of decoding is low, and (3) the resulting memory",
+      "short_q8_rd1": "(1) the key-value cache grows linearly with sequence length, (2) the arithmetic intensity of decoding is low, and (3) the resulting memory",
+      "long_f16_rd0": "Autoregressive decode is limited by memory bandwidth, as each step requires reading the entire cached key and value tensors across all attention layers and heads. [end of text]",
+      "long_f16_rd1": "The primary bottleneck limiting autoregressive decode is **memory bandwidth**, as each step requires reading the entire cached key and value tensors across all layers and heads. [end of text]",
+      "long_q8_rd1": "Autoregressive decode is limited by memory bandwidth, as each step requires reading the entire cached key and value tensors across all attention layers and heads. [end of text]"
+    }
+  },
+  "guard_models": {
+    "gemma-4-12B": {
+      "rc0": 0,
+      "rc1": 0,
+      "rd_active": false,
+      "demod_mib": 0.0,
+      "exact_match": true,
+      "text_rd0": "Explain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:",
+      "text_rd1": "Explain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:"
+    },
+    "gpt-oss-20b": {
+      "rc0": 0,
+      "rc1": 0,
+      "rd_active": true,
+      "demod_mib": 0.141,
+      "exact_match": true,
+      "text_rd0": "The key-value cache is a large matrix of size (sequence length * hidden dimension). The decoder uses self-attention,",
+      "text_rd1": "The key-value cache is a large matrix of size (sequence length * hidden dimension). The decoder uses self-attention,"
+    },
+    "GLM-4.7-Flash": {
+      "rc0": 0,
+      "rc1": 0,
+      "rd_active": false,
+      "demod_mib": 0.0,
+      "exact_match": false,
+      "text_rd0": "(1) the memory\\textbf{\\\\textbf{\\textbf{\\\\textbf{\\\\textbf",
+      "text_rd1": "(aphp) The\\\\text{\\\\textbf{\\\\textbf{\\textbf{\\textbf{"
+    }
+  },
+  "startup_rejections": {
+    "kv2_0_fa_off": {
+      "rc": 1,
+      "rejected_cleanly": true,
+      "msg": [
+        "0.00.223.063 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to create llama_context from model",
+        "0.01.126.179 E llama_completion: error: unable to create context"
+      ]
+    },
+    "kv3_0_fa_off": {
+      "rc": 1,
+      "rejected_cleanly": true,
+      "msg": [
+        "0.00.204.362 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to create llama_context from model",
+        "0.00.815.305 E llama_completion: error: unable to create context"
+      ]
+    },
+    "kv2_0_cpu_ngl0": {
+      "rc": 1,
+      "rejected_cleanly": true,
+      "msg": [
+        "0.00.212.323 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to create llama_context from model",
+        "0.00.395.589 E llama_init_from_model: failed to initialize the context: KV2_0/KV3_0 KV cache requires FlashAttention (-fa on) and full GPU KV offload",
+        "0.00.395.601 E llama_completion: error: unable to create context"
+      ]
+    }
+  },
+  "wall_s": 394.8
+}

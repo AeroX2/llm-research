@@ -1,0 +1,67 @@
+{
+  "binary": "/home/james/stochastic/build-ropedemod/bin/llama-completion",
+  "binary_mtime": 1796452354.8141806,
+  "short_f16_parity": {
+    "Qwen2.5-7B-Instruct": {
+      "exact_match": true,
+      "rd_active": true,
+      "rd0": "Additionally, provide examples of scenarios where the three-way handshake may fail or be interrupted, and discuss potential solutions to these issues.\nThe TCP three-way handshake is a process used by the Transmission Control Protocol (TCP) to establish a reliable connection between",
+      "rd1": "Additionally, provide examples of scenarios where the three-way handshake may fail or be interrupted, and discuss potential solutions to these issues.\nThe TCP three-way handshake is a process used by the Transmission Control Protocol (TCP) to establish a reliable connection between"
+    },
+    "Llama-3.1-8B-Instruct": {
+      "exact_match": true,
+      "rd_active": true,
+      "rd0": "The three-way handshake is a fundamental concept in computer networking, and understanding it is crucial for any network administrator or developer.\nThe TCP three-way handshake is a process used by the Transmission Control Protocol (TCP) to establish a reliable connection between a",
+      "rd1": "The three-way handshake is a fundamental concept in computer networking, and understanding it is crucial for any network administrator or developer.\nThe TCP three-way handshake is a process used by the Transmission Control Protocol (TCP) to establish a reliable connection between a"
+    },
+    "Mistral-7B-Instruct": {
+      "exact_match": true,
+      "rd_active": true,
+      "rd0": "The TCP three-way handshake is a sequence of messages exchanged between a client and a server to establish a reliable connection over an unreliable IP network. This process ensures that both the client and server agree on the initial",
+      "rd1": "The TCP three-way handshake is a sequence of messages exchanged between a client and a server to establish a reliable connection over an unreliable IP network. This process ensures that both the client and server agree on the initial"
+    }
+  },
+  "long_2k_decode_parity": {
+    "Qwen2.5-7B-Instruct": {
+      "rd_active": true,
+      "f16_exact_match": true,
+      "q8_rd1_matches_f16": true,
+      "f16_rd0": "Robert Boulter is an English actor known for his roles in television, film, and theater productions. Du Fu was a prominent Chinese poet from the Tang dynasty, whose works have had a significant impact on Chinese and Japanese literary culture. [end of text]",
+      "f16_rd1": "Robert Boulter is an English actor known for his roles in television, film, and theater productions. Du Fu was a prominent Chinese poet from the Tang dynasty, whose works have had a significant impact on Chinese and Japanese literary culture. [end of text]",
+      "q8_0_rd1": "Robert Boulter is an English actor known for his roles in television, film, and theater productions. Du Fu was a prominent Chinese poet from the Tang dynasty, whose works have had a significant impact on Chinese and Japanese literary culture. [end of text]",
+      "q4_0_rd0": "in in the the you the the the the the the the the the the the the the the the the the the the the the the the the0 you you the the the the you the the the the the the the the the the the",
+      "q4_0_rd1": "Robert Boulter is an English actor known for his roles in television, film, and theater productions. Du Fu was a prominent Chinese poet from the Tang dynasty, often referred to as the \"Poet-Historian\" and \"Po",
+      "kv3_0_rd1": "The passage discusses the career and life of actor Robert Boulter, including his roles in television, film, and theater, as well as the life and influence of Chinese poet Du Fu, focusing on his works and historical context. [end of text]",
+      "kv2_0_rd1": "Robert Boulter's acting career and Du Fu's life and work. The passage discusses the acting career of British actor Robert Boulter, highlighting his roles in various television series, films, and theatre productions from 2000"
+    },
+    "Llama-3.1-8B-Instruct": {
+      "rd_active": true,
+      "f16_exact_match": true,
+      "q8_rd1_matches_f16": true,
+      "f16_rd0": "The passage discusses the life and career of English actor Robert Boulter, including his roles in various television shows and films, as well as his work in theatre productions. The passage also touches on the life and works of Chinese poet Du",
+      "f16_rd1": "The passage discusses the life and career of English actor Robert Boulter, including his roles in various television shows and films, as well as his work in theatre productions. The passage also touches on the life and works of Chinese poet Du",
+      "q8_0_rd1": "The passage discusses the life and career of English actor Robert Boulter, including his roles in various television shows and films, as well as his work in theatre productions. The passage also touches on the life and works of Chinese poet Du",
+      "q4_0_rd0": "The passage discusses the life and career of English actor Robert Boulter, including his roles in various television shows and theatre productions. The second part of the passage focuses on the life and works of Chinese poet Du Fu, discussing his life",
+      "q4_0_rd1": "The passage discusses the life and career of English actor Robert Boulter, including his roles in various television shows and theatre productions. The passage also briefly mentions the life and work of Chinese poet Du Fu, discussing his background, literary influence",
+      "kv3_0_rd1": "The passage discusses the life and career of English actor Robert Boulter, including his roles in various TV shows and films. The passage also touches on the life and works of Chinese poet Du Fu, discussing his life, poetry, and",
+      "kv2_0_rd1": "The passage discusses the life and career of actor Robert Boulter, including his roles in various TV shows and films, as well as his theatre work. The second part of the passage is about the life and works of Chinese poet Du"
+    },
+    "Mistral-7B-Instruct": {
+      "rd_active": true,
+      "f16_exact_match": true,
+      "q8_rd1_matches_f16": true,
+      "f16_rd0": "1. Robert Boulter is an English actor who has appeared in various films, television shows, and theatre productions.\n2. Du Fu was a Chinese poet of the Tang dynasty, known for his influential works",
+      "f16_rd1": "1. Robert Boulter is an English actor who has appeared in various films, television shows, and theatre productions.\n2. Du Fu was a Chinese poet of the Tang dynasty, known for his influential works",
+      "q8_0_rd1": "1. Robert Boulter is an English actor who has appeared in various films, television shows, and theatre productions.\n2. Du Fu was a Chinese poet of the Tang dynasty, known for his influential works",
+      "q4_0_rd0": "The passage discusses the life and works of Du Fu, a prominent Chinese poet of the Tang dynasty, and the importance of understanding his life when interpreting his poetry. It also provides details about Du Fu's",
+      "q4_0_rd1": "1. Robert Boulter is an English actor who has appeared in various films, television shows, and theatre productions.\n2. Du Fu was a prominent Chinese poet of the Tang dynasty, known for his influential",
+      "kv3_0_rd1": "The passage discusses the life and career of Robert Boulter, an English actor, and the life of Du Fu, a Chinese poet of the Tang dynasty. Du Fu is considered one of the greatest Chinese poets",
+      "kv2_0_rd1": "The passage discusses the life and career of Robert Boulter, an English actor, and the Chinese poet Du Fu. Boulter's career in film, television, and theatre is detailed, with a focus on his"
+    }
+  },
+  "safety_guard_fa_off_kv2": {
+    "clean_reject": true,
+    "returncode": 1,
+    "message": "ized V cache requires flash_attn to be enabled\n0.02.178.112 E cmn  common_init_: failed to create context with model '/home/james/models/odsa_native_controls/qwen7b_v1/qwen25_7b-Q4_K_M.gguf'\n0.02.178.114 E cmn  common_init_: failed to create context with model '/home/james/models/odsa_native_controls/qwen7b_v1/qwen25_7b-Q4_K_M.gguf'\n0.02.178.118 E llama_completion: error: unable to create context"
+  }
+}

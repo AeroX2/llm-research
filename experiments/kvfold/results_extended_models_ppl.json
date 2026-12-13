@@ -1,0 +1,812 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-06T04:08:43Z",
+    "binary_path": "/home/james/stochastic/build-ropedemod/bin/llama-perplexity",
+    "binary_sha256": "5270fbf9080a1777bba589414e04989fcc8a942d7b3a4c3f0a9fdda40bbcd120",
+    "binary_mtime": 1796474746.775818,
+    "shared_libs_sha256": {
+      "libllama.so": "ce8ba1c4b4909217b6b3985da49036457db9b2ef030776b814760d5d5f6a0c8d",
+      "libggml-hip.so": "cc0d1e7dcfc81e6f4691fd3a63f5ff03b19decdbc7c582cf33d1756048335c04",
+      "libggml-cpu.so": "d85967e6d8bbf58131c2fcf498f4332f1a98f9ae3c77580ed87da4ef79e09037",
+      "libggml-base.so": "cbf6824672e05ef255f3f3a154d183bcc65a7228da0697d11a0d9af8936c9424",
+      "libggml.so": "6943372e759c7a82b2e22874b5d18ba96ae90160e6d68c5dc01e38523ef0687c"
+    },
+    "git_head": "a07831a0081f00077b3cf676514c45e34167126c",
+    "git_diff_sha256": "19b46ff85dbdf48f07ca2547dc7acf9b37efb67d6cd1b1b13fb7ccb18745846d",
+    "git_diff_shortstat": "26 files changed, 1321 insertions(+), 37 deletions(-)",
+    "untracked_files_sha256": {
+      "ggml/src/ggml-cuda/rope-demod.cu": "258ee31255d7f6d6803d11cc107e48e1f240d89c6c8e93197d1a5b80bb14129d",
+      "ggml/src/ggml-cuda/rope-demod.cuh": "4e6aff910412e39ee69a6e952ca24590a10364ab6b3e3dede5929183ae024125",
+      "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-kv2_0-kv2_0.cu": "856094c18471d950b3007e887b9fa8bfd424a240c2b722319bcd86320695223b",
+      "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-kv3_0-kv3_0.cu": "0ec8d1bdc38019157a4a30519a0a79e648283c2a361741d8eb86e0e808c8eef5"
+    }
+  },
+  "dataset": "Salesforce/wikitext wikitext-2-raw-v1 test",
+  "binary": "/home/james/stochastic/build-ropedemod/bin/llama-perplexity",
+  "models": {
+    "Llama-3.2-1B-BF16": {
+      "path": "/home/james/models/hub/models--unsloth--Llama-3.2-1B-Instruct-GGUF/snapshots/b69aef112e9f895e6f98d7ae0949f72ff09aa401/Llama-3.2-1B-Instruct-BF16.gguf",
+      "ctx_len": 2048,
+      "chunks": 16,
+      "runs": {
+        "f16_rd0": {
+          "ppl": 12.1908,
+          "se": 0.25818,
+          "wall_s": 18.84,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 12.1906,
+          "se": 0.25818,
+          "wall_s": 17.98,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.00.902.048 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 16.0,
+          "delta_pct": -0.002
+        },
+        "q4_0_rd0": {
+          "ppl": 12.776,
+          "se": 0.27083,
+          "wall_s": 18.1,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 4.5,
+          "delta_pct": 4.8
+        },
+        "q4_0_rd1": {
+          "ppl": 12.3265,
+          "se": 0.26104,
+          "wall_s": 18.17,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.00.907.529 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 4.5,
+          "delta_pct": 1.113
+        },
+        "kv3_0_rd0": {
+          "ppl": 16.5617,
+          "se": 0.34743,
+          "wall_s": 17.98,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 3.25,
+          "delta_pct": 35.854
+        },
+        "kv3_0_rd1": {
+          "ppl": 13.1518,
+          "se": 0.2766,
+          "wall_s": 18.08,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.00.913.380 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 3.25,
+          "delta_pct": 7.883
+        },
+        "kv2_0_rd0": {
+          "ppl": 112.8794,
+          "se": 2.59023,
+          "wall_s": 18.01,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 2.25,
+          "delta_pct": 825.939
+        },
+        "kv2_0_rd1": {
+          "ppl": 16.6361,
+          "se": 0.34203,
+          "wall_s": 18.06,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.00.901.508 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 2.25,
+          "delta_pct": 36.464
+        }
+      }
+    },
+    "Qwen3.5-4B-Q8_0": {
+      "path": "/home/james/models/hub/models--unsloth--Qwen3.5-4B-MTP-GGUF/snapshots/86835bf9949e4d14d6860f7910b1340ad4f271a9/Qwen3.5-4B-Q8_0.gguf",
+      "ctx_len": 2048,
+      "chunks": 8,
+      "runs": {
+        "f16_rd0": {
+          "ppl": 7.5004,
+          "se": 0.22062,
+          "wall_s": 17.92,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 7.5031,
+          "se": 0.22066,
+          "wall_s": 16.36,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.01.515.426 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 16.0,
+          "delta_pct": 0.036
+        },
+        "q4_0_rd0": {
+          "ppl": 7.5406,
+          "se": 0.22197,
+          "wall_s": 16.3,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 4.5,
+          "delta_pct": 0.536
+        },
+        "q4_0_rd1": {
+          "ppl": 7.5373,
+          "se": 0.22184,
+          "wall_s": 16.55,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.01.540.173 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 4.5,
+          "delta_pct": 0.492
+        },
+        "kv3_0_rd0": {
+          "ppl": 7.5678,
+          "se": 0.22128,
+          "wall_s": 16.32,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 3.25,
+          "delta_pct": 0.899
+        },
+        "kv3_0_rd1": {
+          "ppl": 7.5837,
+          "se": 0.22255,
+          "wall_s": 16.56,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.01.528.486 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 3.25,
+          "delta_pct": 1.111
+        },
+        "kv2_0_rd0": {
+          "ppl": 7.9555,
+          "se": 0.23283,
+          "wall_s": 16.36,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 2.25,
+          "delta_pct": 6.068
+        },
+        "kv2_0_rd1": {
+          "ppl": 8.0902,
+          "se": 0.23863,
+          "wall_s": 16.39,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.01.526.140 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 2.25,
+          "delta_pct": 7.864
+        }
+      }
+    },
+    "Qwen3.5-9B-Q8_0": {
+      "path": "/home/james/models/hub/models--unsloth--Qwen3.5-9B-MTP-GGUF/snapshots/9716a636ee4bddc3fed678220b7a33dd2a4160ae/Qwen3.5-9B-Q8_0.gguf",
+      "ctx_len": 2048,
+      "chunks": 8,
+      "runs": {
+        "f16_rd0": {
+          "ppl": 6.0392,
+          "se": 0.16423,
+          "wall_s": 30.6,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 6.0357,
+          "se": 0.16413,
+          "wall_s": 25.36,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.749.836 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 16.0,
+          "delta_pct": -0.058
+        },
+        "q4_0_rd0": {
+          "ppl": 6.0611,
+          "se": 0.16498,
+          "wall_s": 24.82,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 4.5,
+          "delta_pct": 0.363
+        },
+        "q4_0_rd1": {
+          "ppl": 6.0546,
+          "se": 0.16496,
+          "wall_s": 24.88,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.298.954 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 4.5,
+          "delta_pct": 0.255
+        },
+        "kv3_0_rd0": {
+          "ppl": 6.1419,
+          "se": 0.16786,
+          "wall_s": 24.68,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 3.25,
+          "delta_pct": 1.701
+        },
+        "kv3_0_rd1": {
+          "ppl": 6.0761,
+          "se": 0.16473,
+          "wall_s": 24.74,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.324.095 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 3.25,
+          "delta_pct": 0.611
+        },
+        "kv2_0_rd0": {
+          "ppl": 6.4244,
+          "se": 0.17619,
+          "wall_s": 24.77,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 2.25,
+          "delta_pct": 6.378
+        },
+        "kv2_0_rd1": {
+          "ppl": 6.3518,
+          "se": 0.17354,
+          "wall_s": 24.75,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.334.936 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 2.25,
+          "delta_pct": 5.176
+        }
+      }
+    },
+    "Ministral-3-8B-Q8_0": {
+      "path": "/home/james/models/hub/models--unsloth--Ministral-3-8B-Instruct-2512-GGUF/snapshots/3731507ec3e867db16d620f73e14d689125758f4/Ministral-3-8B-Instruct-2512-Q8_0.gguf",
+      "ctx_len": 2048,
+      "chunks": 12,
+      "runs": {
+        "f16_rd0": {
+          "ppl": 5.5024,
+          "se": 0.10892,
+          "wall_s": 35.73,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 5.5024,
+          "se": 0.10892,
+          "wall_s": 32.77,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.130.780 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "q4_0_rd0": {
+          "ppl": 5.5257,
+          "se": 0.1095,
+          "wall_s": 32.83,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 4.5,
+          "delta_pct": 0.423
+        },
+        "q4_0_rd1": {
+          "ppl": 5.518,
+          "se": 0.10922,
+          "wall_s": 33.05,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.064.773 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 4.5,
+          "delta_pct": 0.284
+        },
+        "kv3_0_rd0": {
+          "ppl": 5.6249,
+          "se": 0.11131,
+          "wall_s": 32.89,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 3.25,
+          "delta_pct": 2.226
+        },
+        "kv3_0_rd1": {
+          "ppl": 5.5928,
+          "se": 0.11074,
+          "wall_s": 33.16,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.120.466 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 3.25,
+          "delta_pct": 1.643
+        },
+        "kv2_0_rd0": {
+          "ppl": 6.2558,
+          "se": 0.12334,
+          "wall_s": 32.88,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 2.25,
+          "delta_pct": 13.692
+        },
+        "kv2_0_rd1": {
+          "ppl": 5.9723,
+          "se": 0.11851,
+          "wall_s": 33.14,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.100.718 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 2.25,
+          "delta_pct": 8.54
+        }
+      }
+    },
+    "Qwen2.5-Coder-14B-Q5_K_M": {
+      "path": "/home/james/models/hub/models--unsloth--Qwen2.5-Coder-14B-Instruct-GGUF/snapshots/388f3f20271ef903bb2dbe7d8236158903e7edb3/Qwen2.5-Coder-14B-Instruct-Q5_K_M.gguf",
+      "ctx_len": 2048,
+      "chunks": 12,
+      "runs": {
+        "f16_rd0": {
+          "ppl": 6.6748,
+          "se": 0.15267,
+          "wall_s": 66.16,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 6.6712,
+          "se": 0.15259,
+          "wall_s": 63.08,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.308.927 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 16.0,
+          "delta_pct": -0.054
+        },
+        "q4_0_rd0": {
+          "ppl": 6.6928,
+          "se": 0.15311,
+          "wall_s": 63.18,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 4.5,
+          "delta_pct": 0.27
+        },
+        "q4_0_rd1": {
+          "ppl": 6.7002,
+          "se": 0.1534,
+          "wall_s": 63.53,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.327.356 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 4.5,
+          "delta_pct": 0.381
+        },
+        "kv3_0_rd0": {
+          "ppl": 6.9188,
+          "se": 0.15947,
+          "wall_s": 63.1,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 3.25,
+          "delta_pct": 3.656
+        },
+        "kv3_0_rd1": {
+          "ppl": 6.7486,
+          "se": 0.15407,
+          "wall_s": 63.58,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.295.553 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 3.25,
+          "delta_pct": 1.106
+        },
+        "kv2_0_rd0": {
+          "ppl": 7.8446,
+          "se": 0.1819,
+          "wall_s": 63.08,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 2.25,
+          "delta_pct": 17.526
+        },
+        "kv2_0_rd1": {
+          "ppl": 7.0419,
+          "se": 0.16064,
+          "wall_s": 63.68,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.306.477 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 2.25,
+          "delta_pct": 5.5
+        }
+      }
+    },
+    "DeepSeek-R1-Distill-Qwen-32B-Q2_K": {
+      "path": "/home/james/models/hub/models--unsloth--DeepSeek-R1-Distill-Qwen-32B-GGUF/snapshots/1938d05cc893a60f37be1dc16e7465038f4fca63/DeepSeek-R1-Distill-Qwen-32B-Q2_K.gguf",
+      "ctx_len": 2048,
+      "chunks": 8,
+      "runs": {
+        "f16_rd0": {
+          "ppl": 5.7814,
+          "se": 0.15773,
+          "wall_s": 350.2,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 5.7971,
+          "se": 0.15856,
+          "wall_s": 352.5,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.901.232 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 16.0,
+          "delta_pct": 0.272
+        },
+        "q4_0_rd0": {
+          "ppl": 5.8251,
+          "se": 0.15921,
+          "wall_s": 353.6,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 4.5,
+          "delta_pct": 0.756
+        },
+        "q4_0_rd1": {
+          "ppl": 5.8165,
+          "se": 0.15926,
+          "wall_s": 353.66,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.691.623 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 4.5,
+          "delta_pct": 0.607
+        },
+        "kv3_0_rd0": {
+          "ppl": 6.0572,
+          "se": 0.16635,
+          "wall_s": 353.15,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 3.25,
+          "delta_pct": 4.77
+        },
+        "kv3_0_rd1": {
+          "ppl": 5.9279,
+          "se": 0.16213,
+          "wall_s": 353.65,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.727.481 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 3.25,
+          "delta_pct": 2.534
+        },
+        "kv2_0_rd0": {
+          "error": "ic/build-ropedemod/bin/libllama.so.1(_ZN13llama_context6decodeERK15llama_batch_ext+0x7aa) [0x7efdb2e8346a]\n/home/james/stochastic/build-ropedemod/bin/libllama-perplexity-impl.so(+0xadc8) [0x7efdb3a38dc8]\n/home/james/stochastic/build-ropedemod/bin/libllama-perplexity-impl.so(_Z16llama_perplexityiPPc+0x1818) [0x7efdb3a44ed8]\n/lib/x86_64-linux-gnu/libc.so.6(+0x29ca8) [0x7efdb385eca8]\n/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x85) [0x7efdb385ed65]\n/home/james/stochastic/build-ropedemod/bin/llama-perplexity(+0x1081) [0x556bf26de081]\n\n5.80 minutes\n[1]9.0888,[2]10.5765,[3]10.7752,[4]11.2854,",
+          "wall_s": 192.22,
+          "demod_log": [
+            "/home/james/stochastic/llama-ropedemod/ggml/src/ggml-cuda/ggml-cuda.cu:117: ROCm error",
+            "3.11.976.992 E   current device: -1, in function ggml_backend_cuda_synchronize at /home/james/stochastic/llama-ropedemod/ggml/src/ggml-cuda/ggml-cuda.cu:2971",
+            "/home/james/stochastic/build-ropedemod/bin/libggml-base.so.1(+0x15c55) [0x7efdb376fc55]"
+          ],
+          "bpw": 2.25
+        },
+        "kv2_0_rd1": {
+          "ppl": 6.3082,
+          "se": 0.17232,
+          "wall_s": 353.68,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.724.437 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 2.25,
+          "delta_pct": 9.112
+        }
+      }
+    },
+    "Qwen3-Coder-30B-A3B-Q2_K_XL": {
+      "path": "/home/james/models/hub/models--unsloth--Qwen3-Coder-30B-A3B-Instruct-GGUF/snapshots/b17cb02dd882d5b6ab62fc777ad2995f19668350/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf",
+      "ctx_len": 2048,
+      "chunks": 8,
+      "runs": {
+        "f16_rd0": {
+          "ppl": 7.2339,
+          "se": 0.22673,
+          "wall_s": 27.54,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 7.2216,
+          "se": 0.22642,
+          "wall_s": 23.19,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.638.473 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 16.0,
+          "delta_pct": -0.17
+        },
+        "q4_0_rd0": {
+          "ppl": 7.3327,
+          "se": 0.22988,
+          "wall_s": 23.04,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 4.5,
+          "delta_pct": 1.366
+        },
+        "q4_0_rd1": {
+          "ppl": 7.2564,
+          "se": 0.22707,
+          "wall_s": 23.21,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.579.492 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 4.5,
+          "delta_pct": 0.311
+        },
+        "kv3_0_rd0": {
+          "ppl": 8.1339,
+          "se": 0.25264,
+          "wall_s": 23.15,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 3.25,
+          "delta_pct": 12.441
+        },
+        "kv3_0_rd1": {
+          "ppl": 7.409,
+          "se": 0.23347,
+          "wall_s": 23.53,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.640.949 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 3.25,
+          "delta_pct": 2.421
+        },
+        "kv2_0_rd0": {
+          "ppl": 21.8436,
+          "se": 0.7196,
+          "wall_s": 23.31,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 2.25,
+          "delta_pct": 201.962
+        },
+        "kv2_0_rd1": {
+          "ppl": 8.1702,
+          "se": 0.2592,
+          "wall_s": 23.43,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.643.906 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 2.25,
+          "delta_pct": 12.943
+        }
+      }
+    },
+    "Qwen-AgentWorld-35B-A3B-Q2_K_XL": {
+      "path": "/home/james/models/hub/models--unsloth--Qwen-AgentWorld-35B-A3B-GGUF/snapshots/3a305abf5cfd119ee999dfe929c433746edd8d63/Qwen-AgentWorld-35B-A3B-UD-Q2_K_XL.gguf",
+      "ctx_len": 2048,
+      "chunks": 8,
+      "runs": {
+        "f16_rd0": {
+          "ppl": 4.8729,
+          "se": 0.12362,
+          "wall_s": 25.97,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 4.8716,
+          "se": 0.12361,
+          "wall_s": 22.04,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.968.954 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 16.0,
+          "delta_pct": -0.027
+        },
+        "q4_0_rd0": {
+          "ppl": 4.8858,
+          "se": 0.12398,
+          "wall_s": 21.96,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 4.5,
+          "delta_pct": 0.265
+        },
+        "q4_0_rd1": {
+          "ppl": 4.8757,
+          "se": 0.12368,
+          "wall_s": 22.1,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.961.403 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 4.5,
+          "delta_pct": 0.057
+        },
+        "kv3_0_rd0": {
+          "ppl": 4.9286,
+          "se": 0.12511,
+          "wall_s": 21.95,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 3.25,
+          "delta_pct": 1.143
+        },
+        "kv3_0_rd1": {
+          "ppl": 4.9409,
+          "se": 0.12525,
+          "wall_s": 22.1,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.974.347 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 3.25,
+          "delta_pct": 1.395
+        },
+        "kv2_0_rd0": {
+          "ppl": 5.1208,
+          "se": 0.12866,
+          "wall_s": 22.16,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 2.25,
+          "delta_pct": 5.087
+        },
+        "kv2_0_rd1": {
+          "ppl": 5.095,
+          "se": 0.12787,
+          "wall_s": 22.25,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.02.981.920 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 2.25,
+          "delta_pct": 4.558
+        }
+      }
+    },
+    "Qwen4-35B-A3B-UD-IQ2_XS": {
+      "path": "/home/james/models/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+      "ctx_len": 2048,
+      "chunks": 8,
+      "runs": {
+        "f16_rd0": {
+          "ppl": 5.1206,
+          "se": 0.13299,
+          "wall_s": 24.73,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 5.1103,
+          "se": 0.13255,
+          "wall_s": 24.72,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.03.383.516 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 16.0,
+          "delta_pct": -0.201
+        },
+        "q4_0_rd0": {
+          "ppl": 5.1181,
+          "se": 0.13253,
+          "wall_s": 24.87,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 4.5,
+          "delta_pct": -0.049
+        },
+        "q4_0_rd1": {
+          "ppl": 5.1123,
+          "se": 0.13239,
+          "wall_s": 25.07,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.03.369.692 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 4.5,
+          "delta_pct": -0.162
+        },
+        "kv3_0_rd0": {
+          "ppl": 5.1493,
+          "se": 0.13353,
+          "wall_s": 24.7,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 3.25,
+          "delta_pct": 0.56
+        },
+        "kv3_0_rd1": {
+          "ppl": 5.1588,
+          "se": 0.13406,
+          "wall_s": 24.76,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.03.407.783 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 3.25,
+          "delta_pct": 0.746
+        },
+        "kv2_0_rd0": {
+          "ppl": 5.2182,
+          "se": 0.13499,
+          "wall_s": 25.41,
+          "demod_alloc": false,
+          "demod_log": [],
+          "bpw": 2.25,
+          "delta_pct": 1.906
+        },
+        "kv2_0_rd1": {
+          "ppl": 5.2505,
+          "se": 0.13619,
+          "wall_s": 24.71,
+          "demod_alloc": true,
+          "demod_log": [
+            "0.03.383.030 W apply_ubatch: RoPE-Demod inactive for sequence starting with <8 tokens (n_tokens=2); falling back to standard KV quantization for this sequence"
+          ],
+          "bpw": 2.25,
+          "delta_pct": 2.537
+        }
+      }
+    }
+  }
+}

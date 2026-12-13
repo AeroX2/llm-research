@@ -1,0 +1,354 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-05T13:27:00Z",
+    "binary_path": "/home/james/stochastic/build-ropedemod/bin/llama-perplexity",
+    "binary_sha256": "5270fbf9080a1777bba589414e04989fcc8a942d7b3a4c3f0a9fdda40bbcd120",
+    "binary_mtime": 1796474746.775818,
+    "git_head": "a07831a0081f00077b3cf676514c45e34167126c",
+    "git_diff_sha256": "19b46ff85dbdf48f07ca2547dc7acf9b37efb67d6cd1b1b13fb7ccb18745846d",
+    "git_diff_shortstat": "26 files changed, 1321 insertions(+), 37 deletions(-)"
+  },
+  "protocol": "2x2 factorial LLAMA_ATTN_ROT_DISABLE={1,0} x LLAMA_KV_ROPE_DEMOD={0,1}, c=2048 chunks=8",
+  "models": {
+    "Qwen2.5-1.5B": {
+      "f16": {
+        "ppl": 7.4029,
+        "se": 0.2028,
+        "wall_s": 8.88
+      },
+      "q4_0": {
+        "rot0_rd0": {
+          "ppl": 2222.8525,
+          "se": 83.97425,
+          "wall_s": 8.43,
+          "delta_pct": 29926.78
+        },
+        "rot1_rd0": {
+          "ppl": 2958.042,
+          "se": 129.53423,
+          "wall_s": 8.4,
+          "delta_pct": 39857.881
+        },
+        "rot0_rd1": {
+          "ppl": 7.5129,
+          "se": 0.2054,
+          "wall_s": 8.38,
+          "delta_pct": 1.486
+        },
+        "rot1_rd1": {
+          "ppl": 7.4609,
+          "se": 0.20464,
+          "wall_s": 8.48,
+          "delta_pct": 0.783
+        }
+      },
+      "kv3_0": {
+        "rot0_rd0": {
+          "ppl": 5949.3714,
+          "se": 284.30326,
+          "wall_s": 8.5,
+          "delta_pct": 80265.416
+        },
+        "rot1_rd0": {
+          "ppl": 28767.4245,
+          "se": 1496.4384,
+          "wall_s": 8.39,
+          "delta_pct": 388496.692
+        },
+        "rot0_rd1": {
+          "ppl": 101.1944,
+          "se": 3.28487,
+          "wall_s": 8.46,
+          "delta_pct": 1266.956
+        },
+        "rot1_rd1": {
+          "ppl": 7.7523,
+          "se": 0.21076,
+          "wall_s": 8.53,
+          "delta_pct": 4.72
+        }
+      },
+      "kv2_0": {
+        "rot0_rd0": {
+          "ppl": 14965.5763,
+          "se": 699.61081,
+          "wall_s": 8.35,
+          "delta_pct": 202058.293
+        },
+        "rot1_rd0": {
+          "ppl": 13462.8973,
+          "se": 640.48502,
+          "wall_s": 8.48,
+          "delta_pct": 181759.775
+        },
+        "rot0_rd1": {
+          "ppl": 1209.1655,
+          "se": 44.99614,
+          "wall_s": 8.42,
+          "delta_pct": 16233.673
+        },
+        "rot1_rd1": {
+          "ppl": 9.3998,
+          "se": 0.25241,
+          "wall_s": 8.6,
+          "delta_pct": 26.975
+        }
+      }
+    },
+    "Qwen2.5-7B-Instruct": {
+      "f16": {
+        "ppl": 5.443,
+        "se": 0.14358,
+        "wall_s": 23.52
+      },
+      "q4_0": {
+        "rot0_rd0": {
+          "ppl": 10613.7048,
+          "se": 444.68346,
+          "wall_s": 22.54,
+          "delta_pct": 194897.332
+        },
+        "rot1_rd0": {
+          "ppl": 1944.7671,
+          "se": 87.06017,
+          "wall_s": 22.62,
+          "delta_pct": 35629.691
+        },
+        "rot0_rd1": {
+          "ppl": 5.5187,
+          "se": 0.14625,
+          "wall_s": 22.68,
+          "delta_pct": 1.391
+        },
+        "rot1_rd1": {
+          "ppl": 5.484,
+          "se": 0.14508,
+          "wall_s": 22.78,
+          "delta_pct": 0.753
+        }
+      },
+      "kv3_0": {
+        "rot0_rd0": {
+          "ppl": 201.594,
+          "se": 9.02989,
+          "wall_s": 22.73,
+          "delta_pct": 3603.73
+        },
+        "rot1_rd0": {
+          "ppl": 8160.8391,
+          "se": 365.38133,
+          "wall_s": 22.66,
+          "delta_pct": 149832.741
+        },
+        "rot0_rd1": {
+          "ppl": 8.5912,
+          "se": 0.26139,
+          "wall_s": 22.68,
+          "delta_pct": 57.839
+        },
+        "rot1_rd1": {
+          "ppl": 5.6058,
+          "se": 0.14756,
+          "wall_s": 22.79,
+          "delta_pct": 2.991
+        }
+      },
+      "kv2_0": {
+        "rot0_rd0": {
+          "ppl": 409.1419,
+          "se": 18.62457,
+          "wall_s": 22.64,
+          "delta_pct": 7416.845
+        },
+        "rot1_rd0": {
+          "ppl": 14789.841,
+          "se": 672.65999,
+          "wall_s": 22.66,
+          "delta_pct": 271622.23
+        },
+        "rot0_rd1": {
+          "ppl": 55.0346,
+          "se": 2.20518,
+          "wall_s": 22.85,
+          "delta_pct": 911.108
+        },
+        "rot1_rd1": {
+          "ppl": 6.4025,
+          "se": 0.16778,
+          "wall_s": 22.82,
+          "delta_pct": 17.628
+        }
+      }
+    },
+    "Llama-3.1-8B-Instruct": {
+      "f16": {
+        "ppl": 5.9299,
+        "se": 0.15347,
+        "wall_s": 24.11
+      },
+      "q4_0": {
+        "rot0_rd0": {
+          "ppl": 6.0911,
+          "se": 0.15646,
+          "wall_s": 24.31,
+          "delta_pct": 2.718
+        },
+        "rot1_rd0": {
+          "ppl": 6.0096,
+          "se": 0.15578,
+          "wall_s": 24.23,
+          "delta_pct": 1.344
+        },
+        "rot0_rd1": {
+          "ppl": 5.9575,
+          "se": 0.15408,
+          "wall_s": 24.26,
+          "delta_pct": 0.465
+        },
+        "rot1_rd1": {
+          "ppl": 5.9637,
+          "se": 0.15443,
+          "wall_s": 24.57,
+          "delta_pct": 0.57
+        }
+      },
+      "kv3_0": {
+        "rot0_rd0": {
+          "ppl": 41.5703,
+          "se": 1.49414,
+          "wall_s": 24.22,
+          "delta_pct": 601.029
+        },
+        "rot1_rd0": {
+          "ppl": 6.346,
+          "se": 0.16268,
+          "wall_s": 24.29,
+          "delta_pct": 7.017
+        },
+        "rot0_rd1": {
+          "ppl": 6.3865,
+          "se": 0.16038,
+          "wall_s": 24.31,
+          "delta_pct": 7.7
+        },
+        "rot1_rd1": {
+          "ppl": 6.0901,
+          "se": 0.15708,
+          "wall_s": 24.53,
+          "delta_pct": 2.702
+        }
+      },
+      "kv2_0": {
+        "rot0_rd0": {
+          "ppl": 155.4571,
+          "se": 5.97341,
+          "wall_s": 24.31,
+          "delta_pct": 2521.58
+        },
+        "rot1_rd0": {
+          "ppl": 9.7542,
+          "se": 0.25153,
+          "wall_s": 24.31,
+          "delta_pct": 64.492
+        },
+        "rot0_rd1": {
+          "ppl": 8.556,
+          "se": 0.2154,
+          "wall_s": 24.36,
+          "delta_pct": 44.286
+        },
+        "rot1_rd1": {
+          "ppl": 6.8611,
+          "se": 0.17394,
+          "wall_s": 24.58,
+          "delta_pct": 15.703
+        }
+      }
+    },
+    "Mistral-7B-Instruct": {
+      "f16": {
+        "ppl": 5.0343,
+        "se": 0.12512,
+        "wall_s": 23.94
+      },
+      "q4_0": {
+        "rot0_rd0": {
+          "ppl": 5.056,
+          "se": 0.1249,
+          "wall_s": 22.55,
+          "delta_pct": 0.431
+        },
+        "rot1_rd0": {
+          "ppl": 5.0561,
+          "se": 0.12551,
+          "wall_s": 22.58,
+          "delta_pct": 0.433
+        },
+        "rot0_rd1": {
+          "ppl": 5.0426,
+          "se": 0.125,
+          "wall_s": 22.75,
+          "delta_pct": 0.165
+        },
+        "rot1_rd1": {
+          "ppl": 5.0492,
+          "se": 0.1255,
+          "wall_s": 22.8,
+          "delta_pct": 0.296
+        }
+      },
+      "kv3_0": {
+        "rot0_rd0": {
+          "ppl": 9.6625,
+          "se": 0.2758,
+          "wall_s": 22.5,
+          "delta_pct": 91.933
+        },
+        "rot1_rd0": {
+          "ppl": 5.131,
+          "se": 0.12591,
+          "wall_s": 22.65,
+          "delta_pct": 1.921
+        },
+        "rot0_rd1": {
+          "ppl": 5.3151,
+          "se": 0.13298,
+          "wall_s": 22.73,
+          "delta_pct": 5.578
+        },
+        "rot1_rd1": {
+          "ppl": 5.0978,
+          "se": 0.12607,
+          "wall_s": 22.82,
+          "delta_pct": 1.261
+        }
+      },
+      "kv2_0": {
+        "rot0_rd0": {
+          "ppl": 31.8645,
+          "se": 1.04517,
+          "wall_s": 22.65,
+          "delta_pct": 532.948
+        },
+        "rot1_rd0": {
+          "ppl": 5.9976,
+          "se": 0.14672,
+          "wall_s": 22.6,
+          "delta_pct": 19.135
+        },
+        "rot0_rd1": {
+          "ppl": 6.3611,
+          "se": 0.16154,
+          "wall_s": 22.63,
+          "delta_pct": 26.355
+        },
+        "rot1_rd1": {
+          "ppl": 5.4348,
+          "se": 0.13379,
+          "wall_s": 22.76,
+          "delta_pct": 7.955
+        }
+      }
+    }
+  }
+}

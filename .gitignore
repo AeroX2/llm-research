@@ -38,3 +38,8 @@ vast_logs/
 vast_vastai_key*
 .tmp_*
 experiments/sc_snn/kernels/sc_bench
+
+# Local llama.cpp fork & build artifacts (reproducible patch is in experiments/kvfold/ropedemod_llamacpp_a07831a.patch)
+llama-ropedemod/
+build-ropedemod/
+experiments/kvfold/test_kernels_unit

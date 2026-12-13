@@ -1,0 +1,495 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-06T05:21:09Z",
+    "binary_path": "/home/james/stochastic/build-ropedemod/bin/llama-perplexity",
+    "binary_sha256": "5270fbf9080a1777bba589414e04989fcc8a942d7b3a4c3f0a9fdda40bbcd120",
+    "binary_mtime": 1796474746.775818,
+    "shared_libs_sha256": {
+      "libllama.so": "ce8ba1c4b4909217b6b3985da49036457db9b2ef030776b814760d5d5f6a0c8d",
+      "libggml-hip.so": "cc0d1e7dcfc81e6f4691fd3a63f5ff03b19decdbc7c582cf33d1756048335c04",
+      "libggml-cpu.so": "d85967e6d8bbf58131c2fcf498f4332f1a98f9ae3c77580ed87da4ef79e09037",
+      "libggml-base.so": "cbf6824672e05ef255f3f3a154d183bcc65a7228da0697d11a0d9af8936c9424",
+      "libggml.so": "6943372e759c7a82b2e22874b5d18ba96ae90160e6d68c5dc01e38523ef0687c"
+    },
+    "git_head": "a07831a0081f00077b3cf676514c45e34167126c",
+    "git_diff_sha256": "19b46ff85dbdf48f07ca2547dc7acf9b37efb67d6cd1b1b13fb7ccb18745846d",
+    "git_diff_shortstat": "26 files changed, 1321 insertions(+), 37 deletions(-)",
+    "untracked_files_sha256": {
+      "ggml/src/ggml-cuda/rope-demod.cu": "258ee31255d7f6d6803d11cc107e48e1f240d89c6c8e93197d1a5b80bb14129d",
+      "ggml/src/ggml-cuda/rope-demod.cuh": "4e6aff910412e39ee69a6e952ca24590a10364ab6b3e3dede5929183ae024125",
+      "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-kv2_0-kv2_0.cu": "856094c18471d950b3007e887b9fa8bfd424a240c2b722319bcd86320695223b",
+      "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-kv3_0-kv3_0.cu": "0ec8d1bdc38019157a4a30519a0a79e648283c2a361741d8eb86e0e808c8eef5"
+    }
+  },
+  "binary": "/home/james/stochastic/build-ropedemod/bin/llama-perplexity",
+  "domains": {
+    "python_code": {
+      "Qwen2.5-7B-Instruct": {
+        "f16_rd0": {
+          "ppl": 1.6344,
+          "se": 0.02034,
+          "wall_s": 32.05,
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 1.6348,
+          "se": 0.02035,
+          "wall_s": 30.68,
+          "bpw": 16.0,
+          "delta_pct": 0.024
+        },
+        "q4_0_rd0": {
+          "ppl": 280.3555,
+          "se": 10.61302,
+          "wall_s": 30.68,
+          "bpw": 4.5,
+          "delta_pct": 17053.42
+        },
+        "q4_0_rd1": {
+          "ppl": 1.6392,
+          "se": 0.02046,
+          "wall_s": 30.96,
+          "bpw": 4.5,
+          "delta_pct": 0.294
+        },
+        "kv3_0_rd0": {
+          "ppl": 3118.8795,
+          "se": 124.69162,
+          "wall_s": 30.77,
+          "bpw": 3.25,
+          "delta_pct": 190727.184
+        },
+        "kv3_0_rd1": {
+          "ppl": 1.6524,
+          "se": 0.02052,
+          "wall_s": 31.07,
+          "bpw": 3.25,
+          "delta_pct": 1.101
+        },
+        "kv2_0_rd0": {
+          "ppl": 7914.1848,
+          "se": 336.41853,
+          "wall_s": 30.78,
+          "bpw": 2.25,
+          "delta_pct": 484125.698
+        },
+        "kv2_0_rd1": {
+          "ppl": 1.75,
+          "se": 0.02187,
+          "wall_s": 31.09,
+          "bpw": 2.25,
+          "delta_pct": 7.073
+        }
+      },
+      "Llama-3.1-8B-Instruct": {
+        "f16_rd0": {
+          "ppl": 1.9315,
+          "se": 0.02725,
+          "wall_s": 34.65,
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 1.9307,
+          "se": 0.02722,
+          "wall_s": 33.3,
+          "bpw": 16.0,
+          "delta_pct": -0.041
+        },
+        "q4_0_rd0": {
+          "ppl": 1.9415,
+          "se": 0.02746,
+          "wall_s": 33.23,
+          "bpw": 4.5,
+          "delta_pct": 0.518
+        },
+        "q4_0_rd1": {
+          "ppl": 1.937,
+          "se": 0.02737,
+          "wall_s": 33.44,
+          "bpw": 4.5,
+          "delta_pct": 0.285
+        },
+        "kv3_0_rd0": {
+          "ppl": 1.9895,
+          "se": 0.02783,
+          "wall_s": 33.35,
+          "bpw": 3.25,
+          "delta_pct": 3.003
+        },
+        "kv3_0_rd1": {
+          "ppl": 1.9476,
+          "se": 0.02733,
+          "wall_s": 33.55,
+          "bpw": 3.25,
+          "delta_pct": 0.834
+        },
+        "kv2_0_rd0": {
+          "ppl": 2.498,
+          "se": 0.03576,
+          "wall_s": 33.34,
+          "bpw": 2.25,
+          "delta_pct": 29.33
+        },
+        "kv2_0_rd1": {
+          "ppl": 2.0632,
+          "se": 0.02868,
+          "wall_s": 33.6,
+          "bpw": 2.25,
+          "delta_pct": 6.819
+        }
+      },
+      "Mistral-7B-Instruct": {
+        "f16_rd0": {
+          "ppl": 1.8561,
+          "se": 0.02505,
+          "wall_s": 32.27,
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 1.8558,
+          "se": 0.02504,
+          "wall_s": 30.38,
+          "bpw": 16.0,
+          "delta_pct": -0.016
+        },
+        "q4_0_rd0": {
+          "ppl": 1.8602,
+          "se": 0.02506,
+          "wall_s": 30.33,
+          "bpw": 4.5,
+          "delta_pct": 0.221
+        },
+        "q4_0_rd1": {
+          "ppl": 1.8581,
+          "se": 0.02506,
+          "wall_s": 30.54,
+          "bpw": 4.5,
+          "delta_pct": 0.108
+        },
+        "kv3_0_rd0": {
+          "ppl": 1.8707,
+          "se": 0.02489,
+          "wall_s": 30.42,
+          "bpw": 3.25,
+          "delta_pct": 0.787
+        },
+        "kv3_0_rd1": {
+          "ppl": 1.8676,
+          "se": 0.02516,
+          "wall_s": 30.63,
+          "bpw": 3.25,
+          "delta_pct": 0.62
+        },
+        "kv2_0_rd0": {
+          "ppl": 2.0645,
+          "se": 0.02747,
+          "wall_s": 30.39,
+          "bpw": 2.25,
+          "delta_pct": 11.228
+        },
+        "kv2_0_rd1": {
+          "ppl": 1.915,
+          "se": 0.02543,
+          "wall_s": 30.66,
+          "bpw": 2.25,
+          "delta_pct": 3.173
+        }
+      },
+      "Qwen2.5-Coder-14B-Instruct": {
+        "f16_rd0": {
+          "ppl": 1.5148,
+          "se": 0.01738,
+          "wall_s": 65.73,
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 1.5146,
+          "se": 0.01738,
+          "wall_s": 63.63,
+          "bpw": 16.0,
+          "delta_pct": -0.013
+        },
+        "q4_0_rd0": {
+          "ppl": 1.518,
+          "se": 0.0174,
+          "wall_s": 62.84,
+          "bpw": 4.5,
+          "delta_pct": 0.211
+        },
+        "q4_0_rd1": {
+          "ppl": 1.5153,
+          "se": 0.01736,
+          "wall_s": 63.08,
+          "bpw": 4.5,
+          "delta_pct": 0.033
+        },
+        "kv3_0_rd0": {
+          "ppl": 1.5232,
+          "se": 0.0173,
+          "wall_s": 63.03,
+          "bpw": 3.25,
+          "delta_pct": 0.555
+        },
+        "kv3_0_rd1": {
+          "ppl": 1.5182,
+          "se": 0.01732,
+          "wall_s": 63.37,
+          "bpw": 3.25,
+          "delta_pct": 0.224
+        },
+        "kv2_0_rd0": {
+          "ppl": 1.6067,
+          "se": 0.01897,
+          "wall_s": 62.87,
+          "bpw": 2.25,
+          "delta_pct": 6.067
+        },
+        "kv2_0_rd1": {
+          "ppl": 1.5409,
+          "se": 0.01744,
+          "wall_s": 63.36,
+          "bpw": 2.25,
+          "delta_pct": 1.723
+        }
+      }
+    },
+    "math_cot": {
+      "Qwen2.5-7B-Instruct": {
+        "f16_rd0": {
+          "ppl": 2.6652,
+          "se": 0.0518,
+          "wall_s": 32.22,
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 2.6651,
+          "se": 0.05178,
+          "wall_s": 30.88,
+          "bpw": 16.0,
+          "delta_pct": -0.004
+        },
+        "q4_0_rd0": {
+          "ppl": 556.4212,
+          "se": 20.22399,
+          "wall_s": 30.68,
+          "bpw": 4.5,
+          "delta_pct": 20777.278
+        },
+        "q4_0_rd1": {
+          "ppl": 2.6809,
+          "se": 0.05243,
+          "wall_s": 31.01,
+          "bpw": 4.5,
+          "delta_pct": 0.589
+        },
+        "kv3_0_rd0": {
+          "ppl": 3125.3119,
+          "se": 120.44058,
+          "wall_s": 30.76,
+          "bpw": 3.25,
+          "delta_pct": 117163.691
+        },
+        "kv3_0_rd1": {
+          "ppl": 2.6899,
+          "se": 0.05215,
+          "wall_s": 31.07,
+          "bpw": 3.25,
+          "delta_pct": 0.927
+        },
+        "kv2_0_rd0": {
+          "ppl": 5259.9052,
+          "se": 218.05041,
+          "wall_s": 30.77,
+          "bpw": 2.25,
+          "delta_pct": 197254.99
+        },
+        "kv2_0_rd1": {
+          "ppl": 2.8154,
+          "se": 0.05385,
+          "wall_s": 30.98,
+          "bpw": 2.25,
+          "delta_pct": 5.636
+        }
+      },
+      "Llama-3.1-8B-Instruct": {
+        "f16_rd0": {
+          "ppl": 2.7817,
+          "se": 0.04602,
+          "wall_s": 34.82,
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 2.7815,
+          "se": 0.04603,
+          "wall_s": 33.33,
+          "bpw": 16.0,
+          "delta_pct": -0.007
+        },
+        "q4_0_rd0": {
+          "ppl": 2.8059,
+          "se": 0.04654,
+          "wall_s": 33.3,
+          "bpw": 4.5,
+          "delta_pct": 0.87
+        },
+        "q4_0_rd1": {
+          "ppl": 2.7825,
+          "se": 0.04592,
+          "wall_s": 33.45,
+          "bpw": 4.5,
+          "delta_pct": 0.029
+        },
+        "kv3_0_rd0": {
+          "ppl": 2.8718,
+          "se": 0.04745,
+          "wall_s": 33.33,
+          "bpw": 3.25,
+          "delta_pct": 3.239
+        },
+        "kv3_0_rd1": {
+          "ppl": 2.8219,
+          "se": 0.0466,
+          "wall_s": 33.61,
+          "bpw": 3.25,
+          "delta_pct": 1.445
+        },
+        "kv2_0_rd0": {
+          "ppl": 3.5645,
+          "se": 0.05852,
+          "wall_s": 33.31,
+          "bpw": 2.25,
+          "delta_pct": 28.141
+        },
+        "kv2_0_rd1": {
+          "ppl": 2.9661,
+          "se": 0.04781,
+          "wall_s": 33.57,
+          "bpw": 2.25,
+          "delta_pct": 6.629
+        }
+      },
+      "Mistral-7B-Instruct": {
+        "f16_rd0": {
+          "ppl": 2.4799,
+          "se": 0.04091,
+          "wall_s": 31.77,
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 2.4803,
+          "se": 0.04092,
+          "wall_s": 30.34,
+          "bpw": 16.0,
+          "delta_pct": 0.016
+        },
+        "q4_0_rd0": {
+          "ppl": 2.4861,
+          "se": 0.0409,
+          "wall_s": 30.31,
+          "bpw": 4.5,
+          "delta_pct": 0.25
+        },
+        "q4_0_rd1": {
+          "ppl": 2.4815,
+          "se": 0.0409,
+          "wall_s": 30.54,
+          "bpw": 4.5,
+          "delta_pct": 0.065
+        },
+        "kv3_0_rd0": {
+          "ppl": 2.5146,
+          "se": 0.04115,
+          "wall_s": 30.38,
+          "bpw": 3.25,
+          "delta_pct": 1.399
+        },
+        "kv3_0_rd1": {
+          "ppl": 2.4928,
+          "se": 0.04101,
+          "wall_s": 30.62,
+          "bpw": 3.25,
+          "delta_pct": 0.52
+        },
+        "kv2_0_rd0": {
+          "ppl": 2.7101,
+          "se": 0.04283,
+          "wall_s": 30.38,
+          "bpw": 2.25,
+          "delta_pct": 9.283
+        },
+        "kv2_0_rd1": {
+          "ppl": 2.5594,
+          "se": 0.04155,
+          "wall_s": 30.62,
+          "bpw": 2.25,
+          "delta_pct": 3.206
+        }
+      },
+      "Qwen2.5-Coder-14B-Instruct": {
+        "f16_rd0": {
+          "ppl": 2.4244,
+          "se": 0.04036,
+          "wall_s": 65.71,
+          "bpw": 16.0,
+          "delta_pct": 0.0
+        },
+        "f16_rd1": {
+          "ppl": 2.4246,
+          "se": 0.04038,
+          "wall_s": 62.94,
+          "bpw": 16.0,
+          "delta_pct": 0.008
+        },
+        "q4_0_rd0": {
+          "ppl": 2.4282,
+          "se": 0.04048,
+          "wall_s": 62.7,
+          "bpw": 4.5,
+          "delta_pct": 0.157
+        },
+        "q4_0_rd1": {
+          "ppl": 2.4262,
+          "se": 0.04038,
+          "wall_s": 63.15,
+          "bpw": 4.5,
+          "delta_pct": 0.074
+        },
+        "kv3_0_rd0": {
+          "ppl": 2.4485,
+          "se": 0.04094,
+          "wall_s": 62.89,
+          "bpw": 3.25,
+          "delta_pct": 0.994
+        },
+        "kv3_0_rd1": {
+          "ppl": 2.4313,
+          "se": 0.04044,
+          "wall_s": 63.27,
+          "bpw": 3.25,
+          "delta_pct": 0.285
+        },
+        "kv2_0_rd0": {
+          "ppl": 2.5551,
+          "se": 0.04338,
+          "wall_s": 62.85,
+          "bpw": 2.25,
+          "delta_pct": 5.391
+        },
+        "kv2_0_rd1": {
+          "ppl": 2.4615,
+          "se": 0.04076,
+          "wall_s": 63.18,
+          "bpw": 2.25,
+          "delta_pct": 1.53
+        }
+      }
+    }
+  }
+}

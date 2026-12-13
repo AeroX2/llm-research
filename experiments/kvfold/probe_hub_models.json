@@ -1,0 +1,304 @@
+[
+  {
+    "name": "Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q8_K_P.gguf",
+    "path": "/home/james/models/hub/models--HauhauCS--Gemma-4-E4B-Uncensored-HauhauCS-Aggressive/snapshots/45b6a334b4bcd1d7f37179df58b3b1d66a184e5d/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q8_K_P.gguf",
+    "size_gib": 7.57,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "1. **The KV Cache is Large:** The KV Cache stores the Key ($\\mathbf{K}$) and Value ($\\",
+    "f16_rd1_out": "1. **The KV Cache is Large:** The KV Cache stores the Key ($\\mathbf{K}$) and Value ($\\",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "1. **The KV Cache is Large:** The KV Cache stores the Key ($\\mathbf{K}$) and Value ($\\",
+    "demod_mem_line": null
+  },
+  {
+    "name": "Bonsai-27B-dspark-bf16.gguf",
+    "path": "/home/james/models/hub/models--prism-ml--Bonsai-27B-gguf/snapshots/f10afb355f104535e3e3e98cf7ab7795c72bd292/Bonsai-27B-dspark-bf16.gguf",
+    "size_gib": 6.79,
+    "load_ok": false,
+    "err_tail": [
+      "0.00.029.396 E llama_model_load: error loading model: unknown model architecture: 'dspark'",
+      "0.00.029.397 E llama_model_load_from_file_impl: failed to load model",
+      "0.00.029.399 E cmn  common_init_: failed to load model '/home/james/models/hub/models--prism-ml--Bonsai-27B-gguf/snapshots/f10afb355f104535e3e3e98cf7ab7795c72bd292/Bonsai-27B-dspark-bf16.gguf'",
+      "0.00.029.402 E llama_completion: error: unable to create context"
+    ],
+    "arch": {
+      "demod_alloc": false
+    }
+  },
+  {
+    "name": "DeepSeek-R1-Distill-Qwen-32B-Q2_K.gguf",
+    "path": "/home/james/models/hub/models--unsloth--DeepSeek-R1-Distill-Qwen-32B-GGUF/snapshots/1938d05cc893a60f37be1dc16e7465038f4fca63/DeepSeek-R1-Distill-Qwen-32B-Q2_K.gguf",
+    "size_gib": 11.47,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": false,
+    "f16_rd0_out": "The key-value cache is stored in high-bandwidth memory, and each token generation requires reading the entire cache. This",
+    "f16_rd1_out": "(a) the key-value cache is stored in high-bandwidth memory, (b) each token generation requires reading the",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "(a) the key-value cache is stored in high-bandwidth memory, (b) each token generation requires reading the",
+    "demod_mem_line": null
+  },
+  {
+    "name": "GLM-4.7-Flash-UD-Q2_K_XL.gguf",
+    "path": "/home/james/models/hub/models--unsloth--GLM-4.7-Flash-GGUF/snapshots/0d32489ecb9db6d2a4fc93bd27ef01519f95474d/GLM-4.7-Flash-UD-Q2_K_XL.gguf",
+    "size_gib": 11.07,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "(1) the memory\\textbf{\\\\textbf{\\textbf{\\\\textbf{\\\\textbf",
+    "f16_rd1_out": "(1) the memory\\textbf{\\\\textbf{\\textbf{\\\\textbf{\\\\textbf",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "(a\\#) The\\# is#1\\\\#\\\\#\\\\#\\\\#\\\\#\\\\#\\\\",
+    "demod_mem_line": null
+  },
+  {
+    "name": "Llama-3.2-1B-Instruct-BF16.gguf",
+    "path": "/home/james/models/hub/models--unsloth--Llama-3.2-1B-Instruct-GGUF/snapshots/b69aef112e9f895e6f98d7ae0949f72ff09aa401/Llama-3.2-1B-Instruct-BF16.gguf",
+    "size_gib": 2.31,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "## Step 1: Understand the concept of memory bandwidth\nMemory bandwidth refers to the rate at which data can be",
+    "f16_rd1_out": "## Step 1: Understand the concept of memory bandwidth\nMemory bandwidth refers to the rate at which data can be",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "## Step 1: Understand the concept of memory bandwidth\nMemory bandwidth refers to the rate at which data can be",
+    "demod_mem_line": null
+  },
+  {
+    "name": "minimax_h3_fl2va_pruned-Q4_K.gguf",
+    "path": "/home/james/models/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/d629413c2e5b51b38c453668b75ca3b06ca92703/minimax_h3_fl2va_pruned-Q4_K.gguf",
+    "size_gib": 10.64,
+    "load_ok": false,
+    "err_tail": [
+      "0.00.028.406 E llama_model_load: error loading model: unknown model architecture: ''",
+      "0.00.028.408 E llama_model_load_from_file_impl: failed to load model",
+      "0.00.028.411 E cmn  common_init_: failed to load model '/home/james/models/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/d629413c2e5b51b38c453668b75ca3b06ca92703/minimax_h3_fl2va_pruned-Q4_K.gguf'",
+      "0.00.028.415 E llama_completion: error: unable to create context"
+    ],
+    "arch": {
+      "demod_alloc": false
+    }
+  },
+  {
+    "name": "Ministral-3-8B-Instruct-2512-Q8_0.gguf",
+    "path": "/home/james/models/hub/models--unsloth--Ministral-3-8B-Instruct-2512-GGUF/snapshots/3731507ec3e867db16d620f73e14d689125758f4/Ministral-3-8B-Instruct-2512-Q8_0.gguf",
+    "size_gib": 8.41,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "why is the key-value cache so large, and why does every generated token require reading the entire key-value cache?\n\nThe",
+    "f16_rd1_out": "why is the key-value cache so large, and why does every generated token require reading the entire key-value cache?\n\nThe",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "why is the key-value cache so large, and why does every generated token require reading the entire key-value cache?\n\n###",
+    "demod_mem_line": null
+  },
+  {
+    "name": "Qwen-AgentWorld-35B-A3B-UD-Q2_K_XL.gguf",
+    "path": "/home/james/models/hub/models--unsloth--Qwen-AgentWorld-35B-A3B-GGUF/snapshots/3a305abf5cfd119ee999dfe929c433746edd8d63/Qwen-AgentWorld-35B-A3B-UD-Q2_K_XL.gguf",
+    "size_gib": 11.41,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "1. The memory bandwidth required for decoding scales linearly with sequence length,\n2. The memory bandwidth required for",
+    "f16_rd1_out": "1. The memory bandwidth required for decoding scales linearly with sequence length,\n2. The memory bandwidth required for",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "1. The memory bandwidth required to read the key-value cache is proportional to the sequence length $ L $,",
+    "demod_mem_line": null
+  },
+  {
+    "name": "Qwen2.5-Coder-14B-Instruct-Q5_K_M.gguf",
+    "path": "/home/james/models/hub/models--unsloth--Qwen2.5-Coder-14B-Instruct-GGUF/snapshots/388f3f20271ef903bb2dbe7d8236158903e7edb3/Qwen2.5-Coder-14B-Instruct-Q5_K_M.gguf",
+    "size_gib": 9.79,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "1. What is the key-value cache in the context of large language models?\n2. Why does every generated token",
+    "f16_rd1_out": "1. What is the key-value cache in the context of large language models?\n2. Why does every generated token",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "1. What is the key-value cache in the context of large language models?\n2. Why does every generated token",
+    "demod_mem_line": null
+  },
+  {
+    "name": "Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf",
+    "path": "/home/james/models/hub/models--unsloth--Qwen3-Coder-30B-A3B-Instruct-GGUF/snapshots/b17cb02dd882d5b6ab62fc777ad2995f19668350/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf",
+    "size_gib": 10.98,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "1) the key-value cache is needed for decoding, 2) why reading the entire cache is necessary, and",
+    "f16_rd1_out": "1) the key-value cache is needed for decoding, 2) why reading the entire cache is necessary, and",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "1) the key-value cache is needed for decoding, 2) why reading the entire cache is necessary, and",
+    "demod_mem_line": null
+  },
+  {
+    "name": "Qwen3.5-4B-Q8_0.gguf",
+    "path": "/home/james/models/hub/models--unsloth--Qwen3.5-4B-MTP-GGUF/snapshots/86835bf9949e4d14d6860f7910b1340ad4f271a9/Qwen3.5-4B-Q8_0.gguf",
+    "size_gib": 4.29,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "1.  Memory bandwidth is the primary bottleneck for decoding at long sequence lengths.\n2.  The \"memory",
+    "f16_rd1_out": "1.  Memory bandwidth is the primary bottleneck for decoding at long sequence lengths.\n2.  The \"memory",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "1.  Memory bandwidth becomes the primary bottleneck for decoding at long sequence lengths.\n2.  The \"memory",
+    "demod_mem_line": null
+  },
+  {
+    "name": "Qwen3.5-9B-Q8_0.gguf",
+    "path": "/home/james/models/hub/models--unsloth--Qwen3.5-9B-MTP-GGUF/snapshots/9716a636ee4bddc3fed678220b7a33dd2a4160ae/Qwen3.5-9B-Q8_0.gguf",
+    "size_gib": 9.11,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "1.  **Paged Attention** improves memory bandwidth efficiency by reducing redundant memory accesses.\n2.  **",
+    "f16_rd1_out": "1.  **Paged Attention** improves memory bandwidth efficiency by reducing redundant memory accesses.\n2.  **",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "1.  **Paged Attention** improves memory bandwidth utilization during decoding.\n2.  **Speculative Dec",
+    "demod_mem_line": null
+  },
+  {
+    "name": "Qwen3.8-27B-Q3_K_M.gguf",
+    "path": "/home/james/models/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/fe1e2a23d973adb629709749dc4f6756df66ef10/Qwen3.8-27B-Q3_K_M.gguf",
+    "size_gib": 12.87,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "(1) the key-value cache grows linearly with sequence length, (2) the arithmetic intensity of decoding is low",
+    "f16_rd1_out": "(1) the key-value cache grows linearly with sequence length, (2) the arithmetic intensity of decoding is low",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "(1) the key-value cache grows linearly with sequence length, (2) the per-token compute cost is dominated",
+    "demod_mem_line": null
+  },
+  {
+    "name": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+    "path": "/home/james/models/hub/models--unsloth--gemma-4-12B-it-qat-GGUF/snapshots/980b060c40a8539ac159e0501a3e0f66a6365af3/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+    "size_gib": 6.26,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "Explain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:",
+    "f16_rd1_out": "Explain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "Explain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:\n\nExplain why:",
+    "demod_mem_line": null
+  },
+  {
+    "name": "gemma-4-26B-A4B-it-UD-IQ3_XXS.gguf",
+    "path": "/home/james/models/hub/models--unsloth--gemma-4-26B-A4B-it-GGUF/snapshots/c099eb48e663fd284577b04978a94ffccb261841/gemma-4-26B-A4B-it-UD-IQ3_XXS.gguf",
+    "size_gib": 10.63,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "Explain the version of\u0c15\u0c3f-\ubb18-\ubb18-\ubb18-\ubb18-\ubb18-\ubb18-\ubb18-\ubb18-\ubb18",
+    "f16_rd1_out": "Explain the version of\u0c15\u0c3f-\ubb18-\ubb18-\ubb18-\ubb18-\ubb18-\ubb18-\ubb18-\ubb18-\ubb18",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "chance-to-seq-to own-to-seq-to own-to-seq-to own-",
+    "demod_mem_line": null
+  },
+  {
+    "name": "gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf",
+    "path": "/home/james/models/hub/models--unsloth--gemma-4-E4B-it-qat-GGUF/snapshots/8c5a9e4fd5482e2be20fe0bf013b4c262a8f4265/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf",
+    "size_gib": 3.93,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "1. **The KV Cache Bottleneck:** Why does reading the entire KV cache become a bottleneck, even if the",
+    "f16_rd1_out": "1. **The KV Cache Bottleneck:** Why does reading the entire KV cache become a bottleneck, even if the",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "1. **The KV Cache is Memory-Bound:** The KV cache stores the Key ($\\mathbf{K}$) and",
+    "demod_mem_line": null
+  },
+  {
+    "name": "gpt-oss-20b-Q8_0.gguf",
+    "path": "/home/james/models/hub/models--unsloth--gpt-oss-20b-GGUF/snapshots/d449b42d93e1c2c7bda5312f5c25c8fb91dfa9b4/gpt-oss-20b-Q8_0.gguf",
+    "size_gib": 11.28,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "The key-value cache is a large matrix of size (sequence length \u00d7 hidden dimension). Each time a token is generated,",
+    "f16_rd1_out": "The key-value cache is a large matrix of size (sequence length \u00d7 hidden dimension). Each time a token is generated,",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "The model's attention uses all previous tokens; each new token requires reading all past key-value pairs from memory; this memory",
+    "demod_mem_line": null
+  },
+  {
+    "name": "gpt-oss-20b-UD-Q4_K_XL.gguf",
+    "path": "/home/james/models/hub/models--unsloth--gpt-oss-20b-GGUF/snapshots/d449b42d93e1c2c7bda5312f5c25c8fb91dfa9b4/gpt-oss-20b-UD-Q4_K_XL.gguf",
+    "size_gib": 11.06,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "The key-value cache is a large matrix of size (sequence length * hidden dimension). The decoder uses self-attention,",
+    "f16_rd1_out": "The key-value cache is a large matrix of size (sequence length * hidden dimension). The decoder uses self-attention,",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "decoding uses a soft\u2011max over all tokens, but the decoder\u2019s \u201csparse\u2011sparse\u201d (???)",
+    "demod_mem_line": null
+  },
+  {
+    "name": "gemma4-v2-Q6_K.gguf",
+    "path": "/home/james/models/hub/models--yuxinlu1--gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF/snapshots/190a31365a6b80a692349be34ccdac730cad4fe4/gemma4-v2-Q6_K.gguf",
+    "size_gib": 9.11,
+    "load_ok": true,
+    "arch": {
+      "demod_alloc": false
+    },
+    "f16_rd1_rc": 0,
+    "f16_exact_match": true,
+    "f16_rd0_out": "<|channel>thought\n<|channel>thought\nDecoding is auto-regressive: each new token is computed by a dense matrix-",
+    "f16_rd1_out": "<|channel>thought\n<|channel>thought\nDecoding is auto-regressive: each new token is computed by a dense matrix-",
+    "q4_0_rd1_rc": 0,
+    "q4_0_rd1_out": "<|channel>thought\nDecoding is memory-bandwidth bound, not compute-bound, because each generated token requires a full KV",
+    "demod_mem_line": null
+  }
+]

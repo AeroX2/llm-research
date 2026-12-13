@@ -1,0 +1,689 @@
+{
+  "binary_mtime": 1796457520.072857,
+  "native_vmu_ablation": {
+    "Qwen2.5-7B": {
+      "f16": 6.3603,
+      "q4_0": {
+        "rd0": {
+          "ppl": 2521.6269,
+          "delta_pct": 39546.35
+        },
+        "rd1_with_vmu": {
+          "ppl": 6.4233,
+          "delta_pct": 0.99
+        },
+        "rd1_no_vmu": {
+          "ppl": 6.4326,
+          "delta_pct": 1.14
+        }
+      },
+      "kv3_0": {
+        "rd0": {
+          "ppl": 10167.6741,
+          "delta_pct": 159761.55
+        },
+        "rd1_with_vmu": {
+          "ppl": 6.6749,
+          "delta_pct": 4.95
+        },
+        "rd1_no_vmu": {
+          "ppl": 6.5897,
+          "delta_pct": 3.61
+        }
+      },
+      "kv2_0": {
+        "rd0": {
+          "ppl": 27781.6636,
+          "delta_pct": 436698.01
+        },
+        "rd1_with_vmu": {
+          "ppl": 7.6747,
+          "delta_pct": 20.67
+        },
+        "rd1_no_vmu": {
+          "ppl": 7.7272,
+          "delta_pct": 21.49
+        }
+      }
+    },
+    "Llama-3.1-8B": {
+      "f16": 7.6673,
+      "q4_0": {
+        "rd0": {
+          "ppl": 7.7594,
+          "delta_pct": 1.2
+        },
+        "rd1_with_vmu": {
+          "ppl": 7.683,
+          "delta_pct": 0.2
+        },
+        "rd1_no_vmu": {
+          "ppl": 7.7103,
+          "delta_pct": 0.56
+        }
+      },
+      "kv3_0": {
+        "rd0": {
+          "ppl": 8.17,
+          "delta_pct": 6.56
+        },
+        "rd1_with_vmu": {
+          "ppl": 7.901,
+          "delta_pct": 3.05
+        },
+        "rd1_no_vmu": {
+          "ppl": 7.8492,
+          "delta_pct": 2.37
+        }
+      },
+      "kv2_0": {
+        "rd0": {
+          "ppl": 12.0804,
+          "delta_pct": 57.56
+        },
+        "rd1_with_vmu": {
+          "ppl": 9.0153,
+          "delta_pct": 17.58
+        },
+        "rd1_no_vmu": {
+          "ppl": 8.854,
+          "delta_pct": 15.48
+        }
+      }
+    },
+    "Mistral-7B": {
+      "f16": 6.1521,
+      "q4_0": {
+        "rd0": {
+          "ppl": 6.1842,
+          "delta_pct": 0.52
+        },
+        "rd1_with_vmu": {
+          "ppl": 6.1745,
+          "delta_pct": 0.36
+        },
+        "rd1_no_vmu": {
+          "ppl": 6.1701,
+          "delta_pct": 0.29
+        }
+      },
+      "kv3_0": {
+        "rd0": {
+          "ppl": 6.2706,
+          "delta_pct": 1.93
+        },
+        "rd1_with_vmu": {
+          "ppl": 6.255,
+          "delta_pct": 1.67
+        },
+        "rd1_no_vmu": {
+          "ppl": 6.2542,
+          "delta_pct": 1.66
+        }
+      },
+      "kv2_0": {
+        "rd0": {
+          "ppl": 7.3976,
+          "delta_pct": 20.25
+        },
+        "rd1_with_vmu": {
+          "ppl": 6.7537,
+          "delta_pct": 9.78
+        },
+        "rd1_no_vmu": {
+          "ppl": 6.7398,
+          "delta_pct": 9.55
+        }
+      }
+    },
+    "Llama-3.2-1B-BF16": {
+      "f16": 13.5549,
+      "q4_0": {
+        "rd0": {
+          "ppl": 14.1873,
+          "delta_pct": 4.67
+        },
+        "rd1_with_vmu": {
+          "ppl": 13.7572,
+          "delta_pct": 1.49
+        },
+        "rd1_no_vmu": {
+          "ppl": 13.6839,
+          "delta_pct": 0.95
+        }
+      },
+      "kv3_0": {
+        "rd0": {
+          "ppl": 18.7202,
+          "delta_pct": 38.11
+        },
+        "rd1_with_vmu": {
+          "ppl": 14.79,
+          "delta_pct": 9.11
+        },
+        "rd1_no_vmu": {
+          "ppl": 14.7274,
+          "delta_pct": 8.65
+        }
+      },
+      "kv2_0": {
+        "rd0": {
+          "ppl": 127.5924,
+          "delta_pct": 841.3
+        },
+        "rd1_with_vmu": {
+          "ppl": 19.8064,
+          "delta_pct": 46.12
+        },
+        "rd1_no_vmu": {
+          "ppl": 18.9926,
+          "delta_pct": 40.12
+        }
+      }
+    },
+    "Ministral-3-8B": {
+      "f16": 6.5499,
+      "q4_0": {
+        "rd0": {
+          "ppl": 6.5689,
+          "delta_pct": 0.29
+        },
+        "rd1_with_vmu": {
+          "ppl": 6.57,
+          "delta_pct": 0.31
+        },
+        "rd1_no_vmu": {
+          "ppl": 6.5759,
+          "delta_pct": 0.4
+        }
+      },
+      "kv3_0": {
+        "rd0": {
+          "ppl": 6.6684,
+          "delta_pct": 1.81
+        },
+        "rd1_with_vmu": {
+          "ppl": 6.6701,
+          "delta_pct": 1.84
+        },
+        "rd1_no_vmu": {
+          "ppl": 6.6455,
+          "delta_pct": 1.46
+        }
+      },
+      "kv2_0": {
+        "rd0": {
+          "ppl": 7.4177,
+          "delta_pct": 13.25
+        },
+        "rd1_with_vmu": {
+          "ppl": 7.0953,
+          "delta_pct": 8.33
+        },
+        "rd1_no_vmu": {
+          "ppl": 7.0293,
+          "delta_pct": 7.32
+        }
+      }
+    },
+    "Qwen2.5-Coder-14B": {
+      "f16": 7.4111,
+      "q4_0": {
+        "rd0": {
+          "ppl": 7.4208,
+          "delta_pct": 0.13
+        },
+        "rd1_with_vmu": {
+          "ppl": 7.444,
+          "delta_pct": 0.44
+        },
+        "rd1_no_vmu": {
+          "ppl": 7.4312,
+          "delta_pct": 0.27
+        }
+      },
+      "kv3_0": {
+        "rd0": {
+          "ppl": 7.7077,
+          "delta_pct": 4.0
+        },
+        "rd1_with_vmu": {
+          "ppl": 7.5419,
+          "delta_pct": 1.76
+        },
+        "rd1_no_vmu": {
+          "ppl": 7.5038,
+          "delta_pct": 1.25
+        }
+      },
+      "kv2_0": {
+        "rd0": {
+          "ppl": 8.8647,
+          "delta_pct": 19.61
+        },
+        "rd1_with_vmu": {
+          "ppl": 8.1087,
+          "delta_pct": 9.41
+        },
+        "rd1_no_vmu": {
+          "ppl": 7.8767,
+          "delta_pct": 6.28
+        }
+      }
+    }
+  },
+  "niah_32k": {
+    "Qwen2.5-7B-Instruct": {
+      "f16_rd0": {
+        "ok": true,
+        "correct": 5,
+        "total": 5,
+        "details": [
+          {
+            "depth": 0.1,
+            "ok": true,
+            "prompt_tokens": 27036,
+            "resp": "1242621"
+          },
+          {
+            "depth": 0.3,
+            "ok": true,
+            "prompt_tokens": 29049,
+            "resp": "1380812"
+          },
+          {
+            "depth": 0.5,
+            "ok": true,
+            "prompt_tokens": 27174,
+            "resp": "7600703"
+          },
+          {
+            "depth": 0.7,
+            "ok": true,
+            "prompt_tokens": 27631,
+            "resp": "4094013"
+          },
+          {
+            "depth": 0.9,
+            "ok": true,
+            "prompt_tokens": 27342,
+            "resp": "9795929"
+          }
+        ]
+      },
+      "q4_0_rd1": {
+        "ok": true,
+        "correct": 5,
+        "total": 5,
+        "details": [
+          {
+            "depth": 0.1,
+            "ok": true,
+            "prompt_tokens": 27036,
+            "resp": "1242621"
+          },
+          {
+            "depth": 0.3,
+            "ok": true,
+            "prompt_tokens": 29049,
+            "resp": "1380812"
+          },
+          {
+            "depth": 0.5,
+            "ok": true,
+            "prompt_tokens": 27174,
+            "resp": "7600703"
+          },
+          {
+            "depth": 0.7,
+            "ok": true,
+            "prompt_tokens": 27631,
+            "resp": "4094013"
+          },
+          {
+            "depth": 0.9,
+            "ok": true,
+            "prompt_tokens": 27342,
+            "resp": "9795929"
+          }
+        ]
+      },
+      "kv3_0_rd1": {
+        "ok": true,
+        "correct": 5,
+        "total": 5,
+        "details": [
+          {
+            "depth": 0.1,
+            "ok": true,
+            "prompt_tokens": 27036,
+            "resp": "1242621"
+          },
+          {
+            "depth": 0.3,
+            "ok": true,
+            "prompt_tokens": 29049,
+            "resp": "1380812"
+          },
+          {
+            "depth": 0.5,
+            "ok": true,
+            "prompt_tokens": 27174,
+            "resp": "7600703"
+          },
+          {
+            "depth": 0.7,
+            "ok": true,
+            "prompt_tokens": 27631,
+            "resp": "4094013"
+          },
+          {
+            "depth": 0.9,
+            "ok": true,
+            "prompt_tokens": 27342,
+            "resp": "9795929"
+          }
+        ]
+      },
+      "kv2_0_rd1": {
+        "ok": true,
+        "correct": 5,
+        "total": 5,
+        "details": [
+          {
+            "depth": 0.1,
+            "ok": true,
+            "prompt_tokens": 27036,
+            "resp": "1242621"
+          },
+          {
+            "depth": 0.3,
+            "ok": true,
+            "prompt_tokens": 29049,
+            "resp": "1380812"
+          },
+          {
+            "depth": 0.5,
+            "ok": true,
+            "prompt_tokens": 27174,
+            "resp": "7600703"
+          },
+          {
+            "depth": 0.7,
+            "ok": true,
+            "prompt_tokens": 27631,
+            "resp": "4094013"
+          },
+          {
+            "depth": 0.9,
+            "ok": true,
+            "prompt_tokens": 27342,
+            "resp": "9795929"
+          }
+        ]
+      },
+      "kv2_0_rd1_novmu": {
+        "ok": true,
+        "correct": 5,
+        "total": 5,
+        "details": [
+          {
+            "depth": 0.1,
+            "ok": true,
+            "prompt_tokens": 27036,
+            "resp": "1242621"
+          },
+          {
+            "depth": 0.3,
+            "ok": true,
+            "prompt_tokens": 29049,
+            "resp": "1380812"
+          },
+          {
+            "depth": 0.5,
+            "ok": true,
+            "prompt_tokens": 27174,
+            "resp": "7600703"
+          },
+          {
+            "depth": 0.7,
+            "ok": true,
+            "prompt_tokens": 27631,
+            "resp": "4094013"
+          },
+          {
+            "depth": 0.9,
+            "ok": true,
+            "prompt_tokens": 27342,
+            "resp": "9795929"
+          }
+        ]
+      }
+    },
+    "Llama-3.1-8B-Instruct": {
+      "f16_rd0": {
+        "ok": true,
+        "correct": 5,
+        "total": 5,
+        "details": [
+          {
+            "depth": 0.1,
+            "ok": true,
+            "prompt_tokens": 26272,
+            "resp": "1242621"
+          },
+          {
+            "depth": 0.3,
+            "ok": true,
+            "prompt_tokens": 27682,
+            "resp": "1380812"
+          },
+          {
+            "depth": 0.5,
+            "ok": true,
+            "prompt_tokens": 26458,
+            "resp": "7600703"
+          },
+          {
+            "depth": 0.7,
+            "ok": true,
+            "prompt_tokens": 26992,
+            "resp": "4094013"
+          },
+          {
+            "depth": 0.9,
+            "ok": true,
+            "prompt_tokens": 26520,
+            "resp": "9795929"
+          }
+        ]
+      },
+      "q4_0_rd1": {
+        "ok": true,
+        "correct": 5,
+        "total": 5,
+        "details": [
+          {
+            "depth": 0.1,
+            "ok": true,
+            "prompt_tokens": 26272,
+            "resp": "1242621"
+          },
+          {
+            "depth": 0.3,
+            "ok": true,
+            "prompt_tokens": 27682,
+            "resp": "1380812"
+          },
+          {
+            "depth": 0.5,
+            "ok": true,
+            "prompt_tokens": 26458,
+            "resp": "7600703"
+          },
+          {
+            "depth": 0.7,
+            "ok": true,
+            "prompt_tokens": 26992,
+            "resp": "4094013"
+          },
+          {
+            "depth": 0.9,
+            "ok": true,
+            "prompt_tokens": 26520,
+            "resp": "9795929"
+          }
+        ]
+      },
+      "kv3_0_rd1": {
+        "ok": true,
+        "correct": 5,
+        "total": 5,
+        "details": [
+          {
+            "depth": 0.1,
+            "ok": true,
+            "prompt_tokens": 26272,
+            "resp": "1242621"
+          },
+          {
+            "depth": 0.3,
+            "ok": true,
+            "prompt_tokens": 27682,
+            "resp": "1380812"
+          },
+          {
+            "depth": 0.5,
+            "ok": true,
+            "prompt_tokens": 26458,
+            "resp": "7600703"
+          },
+          {
+            "depth": 0.7,
+            "ok": true,
+            "prompt_tokens": 26992,
+            "resp": "4094013"
+          },
+          {
+            "depth": 0.9,
+            "ok": true,
+            "prompt_tokens": 26520,
+            "resp": "9795929"
+          }
+        ]
+      },
+      "kv2_0_rd0": {
+        "ok": true,
+        "correct": 5,
+        "total": 5,
+        "details": [
+          {
+            "depth": 0.1,
+            "ok": true,
+            "prompt_tokens": 26272,
+            "resp": "1242621"
+          },
+          {
+            "depth": 0.3,
+            "ok": true,
+            "prompt_tokens": 27682,
+            "resp": "1380812"
+          },
+          {
+            "depth": 0.5,
+            "ok": true,
+            "prompt_tokens": 26458,
+            "resp": "7600703"
+          },
+          {
+            "depth": 0.7,
+            "ok": true,
+            "prompt_tokens": 26992,
+            "resp": "4094013"
+          },
+          {
+            "depth": 0.9,
+            "ok": true,
+            "prompt_tokens": 26520,
+            "resp": "The secret verification passkey "
+          }
+        ]
+      },
+      "kv2_0_rd1": {
+        "ok": true,
+        "correct": 5,
+        "total": 5,
+        "details": [
+          {
+            "depth": 0.1,
+            "ok": true,
+            "prompt_tokens": 26272,
+            "resp": "1242621"
+          },
+          {
+            "depth": 0.3,
+            "ok": true,
+            "prompt_tokens": 27682,
+            "resp": "1380812"
+          },
+          {
+            "depth": 0.5,
+            "ok": true,
+            "prompt_tokens": 26458,
+            "resp": "7600703"
+          },
+          {
+            "depth": 0.7,
+            "ok": true,
+            "prompt_tokens": 26992,
+            "resp": "4094013"
+          },
+          {
+            "depth": 0.9,
+            "ok": true,
+            "prompt_tokens": 26520,
+            "resp": "9795929"
+          }
+        ]
+      },
+      "kv2_0_rd1_novmu": {
+        "ok": true,
+        "correct": 5,
+        "total": 5,
+        "details": [
+          {
+            "depth": 0.1,
+            "ok": true,
+            "prompt_tokens": 26272,
+            "resp": "1242621"
+          },
+          {
+            "depth": 0.3,
+            "ok": true,
+            "prompt_tokens": 27682,
+            "resp": "1380812"
+          },
+          {
+            "depth": 0.5,
+            "ok": true,
+            "prompt_tokens": 26458,
+            "resp": "7600703"
+          },
+          {
+            "depth": 0.7,
+            "ok": true,
+            "prompt_tokens": 26992,
+            "resp": "4094013"
+          },
+          {
+            "depth": 0.9,
+            "ok": true,
+            "prompt_tokens": 26520,
+            "resp": "9795929"
+          }
+        ]
+      }
+    }
+  },
+  "wall_s": 3509.7
+}
