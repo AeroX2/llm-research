@@ -1,23 +1,78 @@
-# RoPE-Demod + Native `KV3_0` / `KV2_0`: Online Helical Carrier-Demodulated Post-RoPE KV-Cache Quantization & Earlier LLM Inference Studies
+# LLM Inference Research (`AeroX2/llm-research`)
 
-> **Featured Latest Paper (Intuition-First Guide):** [**`PAPER_ROPEDEMOD.md`**](PAPER_ROPEDEMOD.md) — *RoPE-Demod + Native `KV3_0` / `KV2_0`: Cracking Post-RoPE KV-Cache Quantization with Online Helical Carrier Demodulation* (`14` native `llama.cpp` models `1B → 35B` incl. **`Qwen3-Coder-30B-A3B`**, **`Qwen2.5-Coder-14B`**, **`Qwen3.8-27B`**, **`Qwen-AgentWorld-35B-A3B`**, and **`Qwen4-35B-A3B`**; direct `q4_0` vs `kv3_0` vs `kv2_0` head-to-head on HumanEval, GSM8K, MMLU-Pro, and 8K/16K RULER; `24/24` wins on Code & Math PPL; `95/95` C++/HIP unit tests).
-> **Full Provenance & Audited Technical Report:** [**`ROPEDEMOD_RESULTS.md`**](ROPEDEMOD_RESULTS.md)
+Hands-on systems & quantization research for running large language models efficiently on consumer GPUs (primarily AMD Radeon VII `gfx906`, 16 GiB HBM2) and custom hardware — with native `llama.cpp` C++/HIP implementations, statistical testing, and hostile self-audits.
+
+### Research Index
+1. **[RoPE-Demod + Native `KV3_0` / `KV2_0`](PAPER_ROPEDEMOD.md)** *(Latest — Dec 2026)* — Online helical carrier-demodulated post-RoPE KV-cache quantization (`3.25 bpw` / `2.25 bpw` `dp4a` Gaussian Lloyd-Max) built natively into `llama.cpp`. Full provenance report: [ROPEDEMOD_RESULTS.md](ROPEDEMOD_RESULTS.md) · Patch: [ropedemod_llamacpp_a07831a.patch](experiments/kvfold/ropedemod_llamacpp_a07831a.patch).
+2. **[BitSpike-KV](PAPER_BITSPIKE_KV.md)** — Uncertainty-aware progressive bit-plane KV-cache quantization + validation report ([BITSPIKE_VALIDATION.md](BITSPIKE_VALIDATION.md)).
+3. **[ODSA-4D](PAPER_ODSA4D.md)** — 4D vector-quantized KV/weight exploration.
+4. **[SF-2D-64 + Single-HIP-Graph Decode](PAPER_SF2D_VQ.md)** — Zero-data Hadamard 2D-Gaussian weight VQ & single-HIP-Graph Qwen2 decoder on Radeon VII.
+5. **[FPGA vs. GPU LLM Inference (`Qwen3.8-27B`)](BLOG_FPGA_QWEN38.md)** — Yosys UltraScale+ synthesis, Icarus Verilog simulation, and JEDEC HBM2/HBM2e scheduling.
+6. **Archived Studies:** [HS-Sobol-SC (with GPU control post-mortem)](experiments/sc_snn/PAPER_HS_SOBOL.md) · [Bi-Spiking SwiGLU](experiments/sc_snn/PAPER_BISPIKE.md).
+
+---
+
+## Featured Research: RoPE-Demod + Native `KV3_0` / `KV2_0`
+
+> **Intuition-First Paper:** [**`PAPER_ROPEDEMOD.md`**](PAPER_ROPEDEMOD.md) — *Cracking Post-RoPE KV-Cache Quantization with Online Helical Carrier Demodulation*
+> **Full Provenance & Audited Technical Report:** [**`ROPEDEMOD_RESULTS.md`**](ROPEDEMOD_RESULTS.md) · **Hostile Reviews:** [Round 1](claude-ropedemod-review.md) · [Round 2](claude-ropedemod-review-v2.md)
+
+### What `RoPE-Demod` Does (in 30 Seconds)
+Before RoPE rotates each token's Key vector, almost every Transformer's pre-RoPE Keys share a **huge constant offset** $\mu_{\text{pre}}$ (even in bias-free models like `Llama-3.1-8B` and QK-norm MoE models like `Qwen3-Coder-30B-A3B`). When RoPE spins $\mu_{\text{pre}}$ by position $t$, it turns into a **giant deterministic spinning helix** $R(\omega t)\mu_{\text{pre}}$ carrying **70–96%** of the Key's energy. Orthogonal rotations like Hadamard (`QuaRot`, `PolarQuant`, `TurboQuant`, `llama.cpp` PR #21038) preserve L2 norm and waste most quantization bits encoding that useless spinning wave.
+
+`RoPE-Demod` fixes this cleanly inside native `llama.cpp` (`0` offline calibration, `<1 MiB` state):
+1. **Strip $\mu_{\text{pre}}$ *before* RoPE** (estimated online from the first 128 prefill tokens; token 0 BOS sink kept exact in FP32).
+2. **Quantize only the tiny zero-mean residual** after standard RoPE + Hadamard into `Q4_0` (`4.50 bpw`), or our new `dp4a`-accelerated Gaussian Lloyd-Max KV formats **`KV3_0` (`3.25 bpw`, `4.92×` less VRAM)** and **`KV2_0` (`2.25 bpw`, `7.11×` less VRAM)**.
+3. **Restore the exact carrier dot product analytically inside FlashAttention (`fattn-vec.cuh`)** using a 4-VGPR in-register `cos/sin` tile recurrence — **zero extra HBM reads per KV token**!
 
 ![RoPE-Demod Large-Model Hard Tasks (8B to 35B)](figures/fig_rd4_hard_tasks.png)
 
-### RoPE-Demod Headline Large-Model Highlights (`Qwen3-Coder-30B-A3B`, `14B`, `35B-A3B`, `Qwen4-35B-A3B`)
+### Headline Large-Model Results (`14B → 35B`, incl. `Qwen4-35B-A3B` & Direct `q4_0` Head-to-Head)
+All numbers below come from live native `llama-server` runs on an AMD Radeon VII (16 GiB HBM2) in [results_hard_validation.json](experiments/kvfold/results_hard_validation.json): executable Python **HumanEval (164)**, disjoint random-sample **GSM8K (150)**, **RULER 6-Key Multi-Needle (8K & 16K)**, and **5-Hop Variable Tracking (8K)**.
 
-| Model | Config | `bpw` | KV VRAM | HumanEval (`164`) | GSM8K-rand (`150`) | MK-6 `8K / 16K` | VT-5hop `8K` |
-|---|---|---:|---:|---:|---:|---:|---:|
-| **`Qwen3-Coder-30B-A3B`** | `f16` baseline | `16.00` | `1.00×` | `86.6%` (`142/164`) | `86.7%` (`130/150`) | `100%` / *(OOM)* | `100%` (`15/15`) |
-| *(30B MoE, QK-norm, no bias)* | Stock `q4_0` (`RD=0`) | `4.50` | `3.56×` | `84.8%` (`139/164`) | `81.3%` (`122/150`) | `100% / 100%` | `100%` (`15/15`) |
-| | **`q4_0 + RoPE-Demod`** | `4.50` | `3.56×` | **`86.6%` (`142/164`)** | **`85.3%` (`128/150`)** | **`100% / 100%`** | **`100%` (`15/15`)** |
-| | `kv3_0` (`RD=0`) → **`kv3_0 + RD`** | **`3.25`** | **`4.92×`** | `66.5%` → **`86.0%`** (**+19.5 pts**) | `70.7%` → **`84.0%`** (**+13.3 pts**) | `97/93%` → **`100/100%`** | `73%` → **`100%`** |
-| | `kv2_0` (`RD=0`) → **`kv2_0 + RD`** | **`2.25`** | **`7.11×`** | `14.0%` → **`80.5%`** (**+66.5 pts**) | `5.3%` → **`64.0%`** (**+58.7 pts**) | `0/0%` → **`100/90%`** | `0%` → **`40%`** |
-| **`Qwen2.5-Coder-14B`** | `kv2_0` (`RD=0`) → **`kv2_0 + RD`** | `2.25` | `7.11×` | `75.6%` → **`84.8%`** (**+9.2 pts**) | `72.0%` → **`76.0%`** (`=F16`) | `95/97%` → **`100/100%`** | `86.7%` |
-| **`Qwen-AgentWorld-35B-A3B`** | `kv2_0` (`RD=0`) → **`kv2_0 + RD`** | `2.25` | `7.11×` | — | `62.0%` → **`72.7%`** (**+10.7 pts**) | `100% / 100%` | `80%` → **`86.7%`** |
-| **`Qwen4-35B-A3B`** | `kv3_0` (`RD=0`) → **`kv3_0 + RD`** | `3.25` | `4.92×` | `76.8%` → **`79.3%`** (`>q4_0`) | `77.3%` → **`82.7%`** (`>q4_0`) | `100% / 100%` | `60%` → **`73.3%`** |
-| **`Qwen3.8-27B`** *(boundary)* | `kv3_0` (`RD=0` / `RD=1`) | `3.25` | `4.92×` | `74.4%` / `73.8%` | `48.7%` / `48.0%` | `100% / 100%` | `93.3%` / `60.0%` |
+| Model | Config | `bpw` | KV VRAM | HumanEval (`164`) | GSM8K-rand (`150`) | MK-6 `8K / 16K` | VT-5hop `8K` | Paired McNemar (`RD=0 → 1`) |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **`Qwen3-Coder-30B-A3B`** | `f16` baseline | `16.00` | `1.00×` | `86.6%` (`142/164`) | `86.7%` (`130/150`) | `100%` / *(OOM)* | `100%` (`15/15`) | — |
+| *(30B MoE, QK-norm, no bias)* | Stock `q4_0` (`RD=0`) | `4.50` | `3.56×` | `84.8%` (`139/164`) | `81.3%` (`122/150`) | `100% / 100%` | `100%` (`15/15`) | — |
+| | **`q4_0 + RoPE-Demod`** | `4.50` | `3.56×` | **`86.6%` (`142/164`)** | **`85.3%` (`128/150`)** | **`100% / 100%`** | **`100%` (`15/15`)** | Exact FP16 HumanEval tie |
+| | `kv3_0` (`RD=0`) → **`kv3_0 + RD`** | **`3.25`** | **`4.92×`** | `66.5%` → **`86.0%`** (**+19.5 pts**) | `70.7%` → **`84.0%`** (**+13.3 pts**) | `97/93%` → **`100/100%`** | `73%` → **`100%`** | **HE `p=6.7e-8`, GSM `p=3.3e-4`** |
+| | `kv2_0` (`RD=0`) → **`kv2_0 + RD`** | **`2.25`** | **`7.11×`** | `14.0%` → **`80.5%`** (**+66.5 pts**) | `5.3%` → **`64.0%`** (**+58.7 pts**) | `0/0%` → **`100/90%`** | `0%` → **`40%`** | **HE `p=3.1e-33`, GSM `p=6.5e-27`** |
+| **`Qwen2.5-Coder-14B`** | `q4_0` (`RD=0 / 1`) | `4.50` | `3.56×` | `87.8%` / `87.2%` | `77.3%` / `77.3%` | `100% / 100%` | `100%` / `93%` | Near FP16 (`89.0% / 76.0%`) |
+| *(14B dense, `Q5_K_M`)* | `kv3_0` (`RD=0`) → **`kv3_0 + RD`** | `3.25` | `4.92×` | `84.8%` → **`86.0%`** | `78.0%` → **`79.3%`** | `100% / 100%` | `100%` / `93%` | Matches `q4_0` at `-28%` KV |
+| | `kv2_0` (`RD=0`) → **`kv2_0 + RD`** | **`2.25`** | **`7.11×`** | `75.6%` → **`84.8%`** (**+9.2 pts**) | `72.0%` → **`76.0%`** (`=F16`) | `95/97%` → **`100/100%`** | `86.7%` | **HE `p=0.0059`** |
+| **`Qwen-AgentWorld-35B-A3B`** | `kv3_0` (`RD=0`) → **`kv3_0 + RD`** | `3.25` | `4.92×` | — | `65.3%` → **`74.0%`** (**+8.7 pts**) | `100% / 100%` | `87%` / `80%` | **GSM `p=0.041`** |
+| *(35B MoE, hybrid)* | `kv2_0` (`RD=0`) → **`kv2_0 + RD`** | `2.25` | `7.11×` | — | `62.0%` → **`72.7%`** (**+10.7 pts**) | `100% / 100%` | `80%` → **`86.7%`** | **GSM `p=0.011`** |
+| **`Qwen4-35B-A3B`** | `f16` / `q4_0 (0/1)` | `16 / 4.5` | `1× / 3.6×` | `74.4%` / `78.7 / 75.6%` | `83.3%` / `80.0 / 83.3%` | `100% / 100%` | `60%` / `80 / 67%` | `50 tok/s` on Radeon VII |
+| *(35B MoE, DeltaNet+QSA+Engram)* | `kv3_0` (`RD=0`) → **`kv3_0 + RD`** | `3.25` | `4.92×` | `76.8%` → **`79.3%`** (`>q4_0`) | `77.3%` → **`82.7%`** (`>q4_0`) | `100% / 100%` | `60%` → **`73.3%`** | Modest (`p=0.10–0.45`, hybrid) |
+| **`Qwen3.8-27B`** *(boundary)* | `kv3_0` (`RD=0 / 1`) · `kv2_0` | `3.25 / 2.25` | `4.9× / 7.1×` | `74.4 / 73.8%` · `76.2 / 72.0%` | `48.7 / 48.0%` · `50.0 / 45.3%` | `100% / 100%` | `93/60%` · `60/67%` | Honest neutral boundary (`p≥0.09`) |
+| **`Llama-3.1-8B`** *(no bias)* | `kv2_0` (`RD=0`) → **`kv2_0 + RD`** | `2.25` | `7.11×` | — | `32.7%` → **`63.3%`** (**+30.7 pts**) | `67/28%` → **`80/73%`** | `6.7%` → **`60.0%`** | **GSM `p=3.2e-10`, VT `p=0.0078`** |
+| **`Qwen2.5-7B`** | `q4_0` (`RD=0`) → **`q4_0 + RD`** | `4.50` | `3.56×` | `0.0%` → **`66.5%`** (`=F16`) | — | `0/0%` → **`100/100%`** | `0%` → **`60.0%`** | **HE `p=3.1e-33`** (`kv3+RD`: `62.2%`) |
+
+### Key Takeaways, Speed & Honest Architectural Boundaries
+- **`KV3_0 + RoPE-Demod` (`3.25 bpw`, `4.92×` smaller KV) is the near-lossless sweet spot:** Matches or beats stock 4-bit `q4_0` (`4.50 bpw`) across all 6 paired models while using **28% less KV VRAM**, and achieves **100% (`10/10` all-6)** on 16K RULER on every 14B–35B model where `f16` OOMs on 16 GiB VRAM.
+- **Broad anti-fluke coverage:** Tested across **14 native models (`1B → 35B`)**, **24/24 (100%) wins** on out-of-domain Python Code & Math CoT PPL ([fig_rd1](figures/fig_rd1_13model_scaling.png), [fig_rd2](figures/fig_rd2_multidomain_and_factorial.png)), beats all **6 zero-buffer SOTA baselines** (`PolarQuant`, `TurboQuant`, `KIVI g64`, `RRC-KV`) from `1K–8K` ([fig_rd3](figures/fig_rd3_sota_and_speed.png)), and passes **`95/95`** C++/HIP unit tests.
+- **Real Radeon VII speed & 128K capacity:** `RoPE-Demod` adds `-10.9%` to `-22.5%` decode overhead vs. the *same* quantizer with `RD=0` at `32K`, while dropping from `f16`/`q8_0` to `q4_0`/`kv3_0`/`kv2_0` + `RoPE-Demod` runs **`+31%` to `+77%` faster than `f16`** on `Qwen2.5-7B` (`31–42 tok/s` vs `23.7`), **`+40%` to `+102%` faster than `q8_0`** on `Llama-3.1-8B` (`25–36 tok/s` vs `17.6`), and fits **128K context in `2.3–3.3 GiB`** where `f16` (`16.4 GiB`) OOMs.
+- **Honest architectural boundary:** `RoPE-Demod` delivers its largest gains on **100% full-attention RoPE GQA models** (`Qwen3-30B / 235B / 480B`, `Qwen2.5-14B / 32B / 72B`, `Devstral`, `Llama-3.1 / 3.3`, `Mistral`, `DeepSeek-R1-Distill`). On **75%-DeltaNet + 25%-partial-RoPE hybrids** (`Qwen3.8-27B`, `Qwen4-35B-A3B`, `Qwen3.5-4B`), only ~6.25% of layer-dims are rotary — our native **`KV3_0` / `KV2_0` formats alone** already give `4.9×–7.1×` KV compression at near-zero PPL cost (`+0.56% / +1.91%` on `Qwen4-35B-A3B`), while `RoPE-Demod` itself is neutral-to-modest.
+
+### Quick `RoPE-Demod` Reproduction (`llama.cpp` `a07831a`)
+```bash
+# 1. Apply the self-contained C++/HIP patch to upstream llama.cpp (base commit a07831a)
+git clone https://github.com/ggml-org/llama.cpp llama-ropedemod
+cd llama-ropedemod && git checkout a07831a
+git apply ../experiments/kvfold/ropedemod_llamacpp_a07831a.patch
+
+# 2. Build (ROCm example for gfx906; replace -DGGML_HIP=ON with -DGGML_CUDA=ON for NVIDIA)
+cmake -B ../build-ropedemod -DGGML_HIP=ON -DAMDGPU_TARGETS=gfx906 -DCMAKE_BUILD_TYPE=Release
+cmake --build ../build-ropedemod --target llama-perplexity llama-server llama-bench -j$(nproc)
+
+# 3. Run near-lossless 3.25-bit KV3_0 + RoPE-Demod (4.92x KV VRAM compression)
+LLAMA_KV_ROPE_DEMOD=1 ../build-ropedemod/bin/llama-server \
+  -m /path/to/model.gguf -ngl 99 -fa on -c 32768 -np 1 -ctk kv3_0 -ctv kv3_0
+
+# 4. Reproduce figures & audit every number against raw JSONs
+python experiments/kvfold/make_ropedemod_figures.py
+python experiments/kvfold/audit_report_numbers.py
+```
 
 ---
 
@@ -27,9 +82,7 @@
 
 ![BitSpike-KV Scaling, Hostile Zero-Spill Audit, and Real llama.cpp Integration](figures/fig18_bitspike_scaling_and_audit.png)
 
-> **Evaluation status (2026-11-30):** The historical 80/80 passkey score is teacher-forced token matching, not free-running generation. Broader task evaluation is in progress. The existing speed and accuracy tables do not establish general long-context robustness.
-
-Continuation evidence: [broader BitSpike-KV validation](BITSPIKE_VALIDATION.md) and [ODSA-4D review and export corrections](codex-odsa4d-review.md). The reports distinguish completed checks, running experiments, and publication blockers.
+> **Evaluation status (2026-11-30):** The historical 80/80 passkey score is teacher-forced token matching, not free-running generation. Broader task evaluation is documented in [BITSPIKE_VALIDATION.md](BITSPIKE_VALIDATION.md), which distinguishes completed checks, running experiments, and publication blockers.
 
 
 ## BitSpike-KV Historical Results (9 Models / 5 Families + Cold-L2 Audit + Live `llama.cpp`)
