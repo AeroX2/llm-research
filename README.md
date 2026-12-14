@@ -54,8 +54,22 @@ To verify there is zero overfitting to GSM8K, HumanEval, or synthetic needle tes
 
 ![Independent 8-Pillar Skeptical Torture Test](figures/fig_rd5_skeptic_suite.png)
 
+| Pooled Strict Accuracy (11 Brand-New Benchmarks) | `f16` (`16b`) | `q4_0 RD=0` | `q4_0 + RD` | `kv3_0 RD=0` | **`kv3_0 + RD`** | `kv2_0 RD=0` | **`kv2_0 + RD`** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`Qwen3-Coder-30B-A3B`** (`n=525`) | `72.2%` (`379`) | `69.7%` (`366`) | **`71.4%` (`375`)** | `58.3%` (`306`) | **`70.1%` (`368`)** | `12.6%` (`66`) | **`49.7%` (`261`)** |
+| **`Qwen2.5-Coder-14B`** (`n=480` shared) | `67.5%` (`324`) | `67.7%` (`325`) | `66.5%` (`319`) | `64.8%` (`311`) | **`67.7%` (`325`)** | `59.4%` (`285`) | **`62.9%` (`302`)** |
+| **`Qwen2.5-Coder-14B`** (`n=525` @ `24K`) | *(OOM >16K)* | `65.5%` (`344`) | `64.4%` (`338`) | `63.2%` (`332`) | **`65.1%` (`342`)** | `57.7%` (`303`) | **`61.5%` (`323`)** |
+
 - **`Qwen3-Coder-30B-A3B` (`525` pooled items):** `kv3_0 + RoPE-Demod` (`70.1%`) wins **11/11 benchmarks** over `kv3_0 RD=0` (`58.3%`, McNemar `+92/-30`, **`p = 1.65e-8`**), matches stock `q4_0` (`69.7%`, `p = 0.91`) at **28% less KV VRAM**, and is statistically indistinguishable from **`f16` (`72.2%`, `p = 0.24`)** — including `93.3%` (`89/90` fields) on 6-turn live KV reuse, `0` repetition loops at `temp=0.6`, `68%` `LongBench-v2`, `60%` `HotpotQA-16K`, and `100%` strict JSON. At `kv2_0`, `RoPE-Demod` wins **11/11** (`12.6% → 49.7%`, **`p = 1.88e-48`**) while honestly trailing `f16` by `-22.5 pts`.
 - **`Qwen2.5-Coder-14B` (`480` shared / `525` @ `24K`):** `kv3_0 + RoPE-Demod` (`67.7%`) hits **exact parity** with both `f16` (`67.5%`, `p = 1.0`) and stock `q4_0` (`67.7%`, `p = 1.0`), unlocking 24K `LongBench-v2` + `HotpotQA-16K` where `f16` OOMs; `kv2_0 + RoPE-Demod` improves `57.7% → 61.5%` (`+60/-40`, `p = 0.057`, including `100%` live KV reuse and `+16.7 pts` on adversarial log poisoning).
+
+### Practical Comparison vs. Common `KV8` (`q8_0`, `8.50 bpw`)
+| KV Format | Quality vs `FP16` / `KV8` *(full-attn models)* | KV VRAM vs `KV8` (`vs FP16`) | Measured 32K Decode vs `KV8` *(Radeon VII)* | Recommended Role |
+|---|---:|---:|---:|---|
+| **`KV8` (`q8_0`, `8.50 bpw`)** | Baseline (`~FP16` parity) | `1.0×` (`1.88×`) | `1.0×` (`17.6–24.0 tok/s`) | Zero-compromise baseline when VRAM is plentiful |
+| **`q4_0 + RD` (`4.50 bpw`)** | **~0 to −1 pt** *(71.4% vs 72.2% on 30B)* | **`1.9×` smaller** (`3.56×`) | **`+75% to +102%` faster** | Safest drop-in `KV8` replacement |
+| **`kv3_0 + RD` (`3.25 bpw`)** | **~0 to −2 pts** *(statistically tied w/ F16)* | **`2.6×` smaller** (`4.92×`) | **`+30% to +40%` faster** | **Best overall VRAM / quality / speed sweet spot** |
+| **`kv2_0 + RD` (`2.25 bpw`)** | **−5 to −22 pts** *(real loss on deep logic)* | **`3.8×` smaller** (`7.11×`) | **`+57% to +80%` faster** | Ultra-long context only (when higher bits OOM) |
 
 ### Key Takeaways, Speed & Honest Architectural Boundaries
 - **`KV3_0 + RoPE-Demod` (`3.25 bpw`, `4.92×` smaller KV) is the near-lossless sweet spot:** Matches or beats stock 4-bit `q4_0` (`4.50 bpw`) across all 6 paired models while using **28% less KV VRAM**, and achieves **100% (`10/10` all-6)** on 16K RULER on every 14B–35B model where `f16` OOMs on 16 GiB VRAM.
