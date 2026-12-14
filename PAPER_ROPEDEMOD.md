@@ -1,5 +1,7 @@
 # RoPE-Demod + Native `KV3_0` / `KV2_0`: Cracking Post-RoPE KV-Cache Quantization with Online Helical Carrier Demodulation
 
+> **Prior-Art Attribution:** Although developed independently in December 2026 while debugging post-RoPE Hadamard collapse in `llama.cpp`, the core mathematical insight — decomposing keys into a per-head pre-RoPE positional carrier plus content residual, removing the carrier before RoPE, and regenerating its attention-score contribution during decode — was introduced earlier by **Luo et al., *"CarrierKV: An Edge LLM Accelerator with Positional Carrier Decomposition for Low-Bit KV Cache"*** (**arXiv:2611.26857**, November 2026). Full credit for positional carrier decomposition belongs to the CarrierKV authors. Our work provides an independent pure-software GPU implementation natively inside `llama.cpp` FlashAttention (`fattn-vec.cuh`) via a 4-VGPR in-register trigonometric tile recurrence, zero-calibration online carrier estimation + FP32 BOS keep, `dp4a`-accelerated 3.25-bit (`KV3_0`) and 2.25-bit (`KV2_0`) Gaussian Lloyd-Max KV formats, and large-model (`14B → 35B`) evaluation on commodity GPUs.
+
 *A broad, intuition-first technical guide to why modern KV-cache quantizers (including mainline `llama.cpp`'s Hadamard rotation, `PolarQuant`, and `TurboQuant`) waste 70–96% of their bits encoding a deterministic spinning signal — and how stripping that signal before RoPE and analytically restoring it inside FlashAttention unlocks near-lossless 3.25-bit and 128K-capable 2.25-bit KV caches.*
 
 ---

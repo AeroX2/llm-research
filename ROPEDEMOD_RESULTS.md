@@ -1,5 +1,7 @@
 # RoPE-Demod + Native `KV3_0` / `KV2_0`: Online Helical Carrier-Demodulated Post-RoPE KV Cache Quantization
 
+> **Prior-Art Attribution:** Independently preceded in positional carrier decomposition (removing the per-head pre-RoPE carrier and regenerating its attention-score contribution during decode) by **Luo et al., *"CarrierKV: An Edge LLM Accelerator with Positional Carrier Decomposition for Low-Bit KV Cache"*** (**arXiv:2611.26857**, November 2026). Full credit for positional carrier decomposition belongs to the CarrierKV authors; our work contributes an independent pure-software GPU implementation inside `llama.cpp` FlashAttention (`fattn-vec.cuh`) with 4-VGPR in-register recurrence, zero-calibration online estimation, `dp4a` `KV3_0`/`KV2_0` Lloyd-Max formats, and `1B → 35B` GPU evaluation.
+
 **Hardware:** AMD Radeon VII (`gfx906`, 16 GiB HBM2, ROCm/HIP)  
 **Native Engine:** Isolated `llama.cpp` fork ([`/home/james/stochastic/llama-ropedemod`](file:///home/james/stochastic/llama-ropedemod), base commit `a07831a`, Nov 2026 mainline including PR #21038 Hadamard KV rotation; `26 modified files (+1,321/-37)` + `4 new files (+525 lines)`)  
 **Build Directory:** [`/home/james/stochastic/build-ropedemod`](file:///home/james/stochastic/build-ropedemod) (`llama-bench`, `llama-completion`, `llama-perplexity`, `llama-server`)  
