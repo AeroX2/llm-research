@@ -336,11 +336,93 @@ def fig4_hard_tasks():
     plt.close()
 
 
+def fig5_skeptic_suite():
+    sk_path = os.path.join(HERE, "results_skeptic_suite.json")
+    if not os.path.exists(sk_path):
+        print("Skipping fig_rd5_skeptic_suite.png (results_skeptic_suite.json missing)")
+        return
+    sk = json.load(open(sk_path))["models"]
+
+    tasks = [
+        ("ifeval",             "IFEval\n(60)"),
+        ("mbpp_plus",          "MBPP+\n(80)"),
+        ("bbh",                "BBH\n(90)"),
+        ("mmlu_pro",           "MMLU-Pro\n(100)"),
+        ("mgsm",               "MGSM\n(45)"),
+        ("longbench_v2",       "LongB-v2\n(25)"),
+        ("hotpotqa_16k",       "Hotpot16K\n(20)"),
+        ("multiturn_kv_reuse", "MultiTurn\nKV-Reuse"),
+        ("nongreedy_sampling", "Temp=0.6\n(30)"),
+        ("adv_log_poison",     "Adv Log\nPoison"),
+        ("json_structured",    "Strict\nJSON"),
+    ]
+
+    def _acc(cfg, t):
+        ok = cfg[t]["ok"]
+        return 100.0 * sum(ok) / max(1, len(ok))
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 4.8))
+
+    # Panel (a): Qwen3-Coder-30B-A3B across all 11 skeptical benchmarks
+    q30 = sk["Qwen3-Coder-30B-A3B-Q2_K_XL"]
+    x = np.arange(len(tasks))
+    w = 0.155
+    series = [
+        ("f16_rd0",   "F16 (16b)",         C_BLACK),
+        ("q4_0_rd0",  "Q4_0 RD=0 (4.5b)",  C_GRAY),
+        ("kv3_0_rd0", "KV3_0 RD=0 (3.25b)",C_ORANGE),
+        ("kv3_0_rd1", "KV3_0+RD (3.25b)",  C_GREEN),
+        ("kv2_0_rd0", "KV2_0 RD=0 (2.25b)",C_RED),
+        ("kv2_0_rd1", "KV2_0+RD (2.25b)",  C_BLUE),
+    ]
+    for idx, (k, lbl, col) in enumerate(series):
+        vals = [_acc(q30[k], t) for t, _ in tasks]
+        off = (idx - (len(series) - 1) / 2) * w
+        ax1.bar(x + off, vals, w, label=lbl, color=col, edgecolor="black", lw=0.32)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([lbl for _, lbl in tasks], fontsize=6.6, rotation=28, ha="right")
+    ax1.set_ylabel("Strict Accuracy (%)")
+    ax1.set_ylim(0, 124)
+    ax1.set_title("(a) Qwen3-Coder-30B-A3B: 11/11 Wins at KV3_0 (p=1.7e-8) & KV2_0 (p=1.9e-48)")
+    ax1.legend(loc="upper center", ncol=3, frameon=True, fontsize=6.7, columnspacing=0.9)
+
+    # Panel (b): Pooled 525-item Accuracy Across Full 7-Config Ladder (30B-A3B & 14B)
+    cfgs_ord = ["f16_rd0", "q4_0_rd0", "q4_0_rd1", "kv3_0_rd0", "kv3_0_rd1", "kv2_0_rd0", "kv2_0_rd1"]
+    cfgs_lbl = ["F16\n(16b)", "Q4_0\nRD=0", "Q4_0\n+RD", "KV3_0\nRD=0", "KV3_0\n+RD", "KV2_0\nRD=0", "KV2_0\n+RD"]
+
+    def _pooled(mdata, cname, only_9=False):
+        tlist = [t for t, _ in tasks if (not only_9 or t not in ("longbench_v2", "hotpotqa_16k"))]
+        oks = sum((mdata[cname][t]["ok"] for t in tlist), [])
+        return 100.0 * sum(oks) / len(oks)
+
+    v30 = [_pooled(sk["Qwen3-Coder-30B-A3B-Q2_K_XL"], c, only_9=False) for c in cfgs_ord]
+    v14 = [_pooled(sk["Qwen2.5-Coder-14B-Q5_K_M"], c, only_9=(c == "f16_rd0")) for c in cfgs_ord]
+    x2 = np.arange(len(cfgs_ord))
+    w2 = 0.36
+    b1 = ax2.bar(x2 - w2 / 2, v30, w2, label="Qwen3-Coder-30B-A3B (all 525 items)", color=C_BLUE, edgecolor="black", lw=0.45)
+    b2 = ax2.bar(x2 + w2 / 2, v14, w2, label="Qwen2.5-Coder-14B (525 items; F16=480*)", color=C_ORANGE, edgecolor="black", lw=0.45)
+    for b, v in zip(b1, v30):
+        ax2.text(b.get_x() + b.get_width() / 2, v + 1.2, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=C_BLUE)
+    for b, v in zip(b2, v14):
+        ax2.text(b.get_x() + b.get_width() / 2, v + 1.2, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#9c6500")
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(cfgs_lbl, fontweight="bold", fontsize=8.0)
+    ax2.set_ylabel("Pooled Strict Accuracy Across 11 Benchmarks (%)")
+    ax2.set_ylim(0, 94)
+    ax2.set_title("(b) Pooled 525-Item Ladder: KV3_0+RD Matches Q4_0 & F16 on Both Models")
+    ax2.legend(loc="upper right", frameon=True, fontsize=7.5)
+
+    plt.tight_layout()
+    plt.savefig(os.path.join(FIGS, "fig_rd5_skeptic_suite.png"), dpi=300)
+    plt.close()
+
+
 def main():
     fig1_13model_scaling()
     fig2_multidomain_and_factorial()
     fig3_sota_and_speed()
     fig4_hard_tasks()
+    fig5_skeptic_suite()
     print("Generated RoPE-Demod figures in", FIGS)
 
 

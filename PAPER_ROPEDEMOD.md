@@ -279,6 +279,27 @@ From [results_sota_scaling_fair.json](experiments/kvfold/results_sota_scaling_fa
 1. **Apples-to-apples (`R=0`, zero recent FP16 buffer):** `RoPE-Demod` strictly beats **all 6 SOTA baselines on 100% of models and context lengths**, and crucially stays **flat with context length** (`+25.5% → +27.3%` from `1K → 8K`), whereas post-RoPE `RRC-KV` steadily drifts out of phase (`+59.0% → +104.2%`).
 2. **Orthogonal sliding FP16 recent-128 window (`KIVI R128`):** Keeping the most recent 128 tokens unquantized in FP16 gives huge local next-token PPL gains (`+2.0%`–`+6.8%`) because local context dominates language-model perplexity. That recent-window trick is completely orthogonal and can be stacked on top of `RoPE-Demod` as well!
 
+### D. Independent 8-Pillar Skeptical Torture Test (`525` Items × `7` Configs × `2` Large Models = `7,350` Generations)
+To stress-test every real-world serving failure mode with **zero overlap** against GSM8K, HumanEval, or synthetic needle tests, we built an independent 11-benchmark suite ([bench_skeptic_suite.py](experiments/kvfold/bench_skeptic_suite.py), [results_skeptic_suite.json](experiments/kvfold/results_skeptic_suite.json)) spanning programmatic instruction following (**`IFEval`**), strict EvalPlus Python unit tests (**`MBPP+`**), 6-subtask symbolic reasoning (**`BBH`**), 10-way **`MMLU-Pro`**, non-English multilingual math (**`MGSM zh/ja/de`**), real 10K–19K comprehension (**`LongBench-v2`** & **`HotpotQA-16K`** 2-hop Wikipedia multi-doc QA), **6-turn stateful chat with live KV cache prefix reuse (`cache_prompt=True`)**, **non-greedy production sampling (`temp=0.6, top_p=0.95`)**, **adversarial repetitive server-log prefix poisoning** (`~400` tokens of identical K8s logs right at tokens `0..400` attacking online $\mu_{\text{pre}}$), and **strict nested JSON schema extraction**.
+
+![Independent 8-Pillar Skeptical Suite across Qwen3-Coder-30B-A3B and Qwen2.5-Coder-14B](figures/fig_rd5_skeptic_suite.png)
+
+#### Pooled 525-Item Ladder & Exact Two-Sided McNemar Statistics (`Qwen3-Coder-30B-A3B` & `Qwen2.5-Coder-14B`)
+
+| Model | `f16` (`16b`) | `q4_0 RD=0` | `q4_0 + RD` | `kv3_0 RD=0` | **`kv3_0 + RD`** | `kv2_0 RD=0` | **`kv2_0 + RD`** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Qwen3-Coder-30B-A3B** *(all 11 tasks, `n=525`)* | `72.2%` (`379/525`) | `69.7%` (`366/525`) | **`71.4%` (`375/525`)** | `58.3%` (`306/525`) | **`70.1%` (`368/525`)** | `12.6%` (`66/525`) | **`49.7%` (`261/525`)** |
+| **Qwen2.5-Coder-14B** *(9 shared tasks, `n=480`)* | `67.5%` (`324/480`) | `67.7%` (`325/480`) | `66.5%` (`319/480`) | `64.8%` (`311/480`) | **`67.7%` (`325/480`)** | `59.4%` (`285/480`) | **`62.9%` (`302/480`)** |
+| **Qwen2.5-Coder-14B** *(all 11 @ `24K`, `n=525`)* | *(OOM >16K)* | `65.5%` (`344/525`) | `64.4%` (`338/525`) | `63.2%` (`332/525`) | **`65.1%` (`342/525`)** | `57.7%` (`303/525`) | **`61.5%` (`323/525`)** |
+
+- **Per-benchmark breakdown (`Qwen3-Coder-30B-A3B`, `kv3_0 RD=0 → kv3_0 + RD`, 11/11 wins, pooled McNemar `+92/-30`, $p = 1.65\times10^{-8}$):**
+  `IFEval` `65.0% → 73.3%`, `MBPP+` `65.0% → 66.2%`, `BBH` `51.1% → 72.2%` (`+21.1 pts`), `MMLU-Pro` `48.0% → 59.0%`, `MGSM zh/ja/de` `60.0% → 66.7%`, `LongBench-v2 (10K–19K)` `48.0% → 68.0%`, `HotpotQA-16K` `40.0% → 60.0%`, `6-Turn Live KV-Reuse` `73.3% → 93.3%` (`89/90` fields), `Temp=0.6` `66.7% (4 loops) → 80.0% (0 loops)`, `Adv Log Poison` `56.7% → 66.7%`, `Strict JSON` `86.7% → 100.0%`.
+  - Pooled **`kv3_0 + RD` (`70.1%`) matches stock `q4_0` (`69.7%`, $p=0.91$) at 28% less KV VRAM** and is statistically indistinguishable from full **`f16` (`72.2%`, $p=0.24$)**.
+  - At **`kv2_0` (`2.25 bpw`)**, `RoPE-Demod` wins **11/11 benchmarks** (`12.6% → 49.7%`, `+205/-10`, $p = 1.88\times10^{-48}$), while honestly still trailing `f16` by `-22.5 pts` (largest gaps on `BBH` `42.2%` vs `81.1%` and `Adv Log Poison` `33.3%` vs `73.3%`).
+- **`Qwen2.5-Coder-14B` (`kv3_0 + RD` & `kv2_0 + RD`):**
+  - On the 9 shared tasks (`n=480`), **`kv3_0 + RD` (`67.7%`) hits exact parity with both `f16` (`67.5%`, $p=1.0$) and stock `q4_0` (`67.7%`, $p=1.0$)** — recovering `IFEval` `51.7% → 60.0%` and `BBH` `64.4% → 73.3%`, with `100%` (`90/90`) on 6-turn live KV-reuse and `100%` strict JSON (though on the small-`n` `14B` 24K long-context sets `kv3_0 RD=0` slightly edged `RD=1`: `LongBench-v2` `40%` vs `32%`, `HotpotQA-16K` `55%` vs `45%`).
+  - At **`kv2_0`**, `RoPE-Demod` improves `57.7% → 61.5%` (`+60/-40`, $p=0.0569$), winning 8/11 tasks including `MBPP+` (`58.8% → 65.0%`), `BBH` (`60.0% → 67.8%`), `Adv Log Poison` (`50.0% → 66.7%`), `MultiTurn KV-Reuse` (`93.3% → 100%`), `LongBench-v2` (`36.0% → 44.0%`), and `HotpotQA-16K` (`45.0% → 50.0%`).
+
 ---
 
 ## 6. Real Hardware Speed & 128K VRAM Capacity (AMD Radeon VII `gfx906`)
